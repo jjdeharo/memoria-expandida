@@ -30,13 +30,16 @@ particular de nadie: ni rutas, ni nombres, ni citas, ni contenido de perfiles.
   `actualizar-ia.md` y las plantillas son para la IA: imperativo y preciso.
 - **`memoria.py` es un solo archivo** (ADR 2), sin dependencias, desde Python 3.9,
   para Linux, Windows y Mac, y el agente tiene que poder leerlo entero antes de
-  ejecutarlo. No se conecta a nada, no borra nada de la persona y hace copia antes
+  ejecutarlo. Solo se conecta para leer en la web el número de la última versión (ADR
+  5), no envía nada, no borra nada de la persona y hace copia antes
   de cambiar un archivo suyo.
 - **El agente del repaso solo lee** (ADR 3). No se le da permiso de escritura.
 - **Quien ya tiene la memoria no puede quedarse atrás.** Un cambio en el programa
   o en las plantillas que le afecte sube `VERSION` en `memoria.py` y se explica en
-  `contenido/novedades.md`, diciendo si hay que hacer algo. Después, etiqueta de
-  versión.
+  `contenido/novedades.md`, diciendo si conviene actualizar y si hay que hacer algo,
+  con la fecha en el título, de donde la toma la web. Después, etiqueta de versión.
+  Al publicarla, en el plazo de una semana se avisa a todas las memorias instaladas:
+  no se sube por un cambio que solo afecte a la web.
 - Los formatos de las conversaciones no están documentados y pueden cambiar con
   cualquier versión de los agentes: si el buscador deja de encontrar algo, se mira
   primero ahí.

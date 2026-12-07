@@ -73,3 +73,7 @@ through them without asking:
 If the user asks to update the memory, download
 https://jjdeharo.github.io/memoria-expandida/en/memoria-expandida.zip and follow
 the `ACTUALIZAR.md` file inside it.
+
+If they ask which version they have or whether it is the latest, run
+`"{PYTHON}" "{MEMORIA}/memoria.py" version`. If they do not want to be told about
+new versions, set `avisar_de_versiones` to `false` in `configuracion.json`.

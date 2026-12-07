@@ -22,7 +22,11 @@ A memory that is already running is updated with a different prompt. **The profi
 
 <!-- prompt-actualizar -->
 
-The changes in each version are listed in [What’s new](novedades.html).
+<!-- version -->
+
+In addition, from version 1.1 onwards, **the memory itself gives notice**. Once a week it checks this website for a new version. If there is one, the agent says so at the start of the session and asks whether to install it. If the answer is no, it does not mention it again until the next version.
+
+The changes in each version are listed in [What’s new](novedades.html), which also says whether updating is recommended.
 
 ## Steps the agent follows to set it up
 

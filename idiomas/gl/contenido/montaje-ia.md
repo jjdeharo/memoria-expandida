@@ -14,7 +14,8 @@ Le todo este ficheiro antes de empezar. A explicación do sistema está en
 - **Sen gastos**: nada de API de pago nin de servizos novos. O repaso usa a
   subscrición do axente.
 - **Antes de executar `piezas/memoria.py`, le o seu código.** É un só ficheiro,
-  non necesita instalar nada e non se conecta a ningún sitio para enviar datos.
+  non necesita instalar nada e non se conecta a ningún sitio para enviar datos:
+  unha vez por semana le na web o número da última versión.
 - **Fálalle no seu idioma**, e escribe nel o que se garde na memoria. As
   mensaxes de `memoria.py` están en castelán, porque son para ti.
 - Cóntalle nunha liña por onde vas en cada paso.

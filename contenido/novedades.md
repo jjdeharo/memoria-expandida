@@ -4,6 +4,13 @@ resumen: Los cambios de cada versión.
 ---
 Una memoria ya montada se pone al día con el [prompt para actualizarla](montaje.html#ya-existe).
 
+## Versión 1.1 (7 de diciembre de 2026)
+
+**Conviene actualizar**, ya que la versión anterior no avisa cuando hay una nueva. No hay que hacer nada más.
+
+- **La memoria avisa de las versiones nuevas.** Una vez por semana comprueba en esta web si hay alguna. Si la hay, el agente lo dice al empezar la sesión y pregunta si la instala.
+- **Se puede preguntar al agente** en cualquier momento si la versión instalada es la última.
+
 ## Versión 1.0 (diciembre de 2026)
 
 Es la primera versión publicada como web. Respecto al sistema que describe el artículo:

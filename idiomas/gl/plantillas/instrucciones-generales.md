@@ -66,3 +66,7 @@ Cando haxa propostas do repaso diario sen aplicar, revísaas sen preguntar:
 Se a persoa pide actualizar a memoria, descarga
 https://jjdeharo.github.io/memoria-expandida/gl/memoria-expandida.zip e sigue o
 ficheiro `ACTUALIZAR.md` que hai dentro.
+
+Se pregunta que versión ten ou se é a última, executa
+`"{PYTHON}" "{MEMORIA}/memoria.py" version`. Se non quere que se lle avise das
+versións novas, pon `avisar_de_versiones` en `false` en `configuracion.json`.

@@ -10,11 +10,14 @@
   buscar PALABRAS   busca en las conversaciones con todos los agentes
   pendientes        dice qué tareas pendientes toca recordar
   repaso            hace el repaso diario, si hoy toca
+  version           dice si hay una versión más nueva en la web
   comprobar         revisa que todo funciona
 
-Necesita Python 3.9 o posterior y nada más. No envía nada a ningún sitio: antes
-del repaso mira si hay conexión, y lo único que sale del ordenador es lo que lee
-el agente que lo hace, igual que en cualquier otra sesión con él.
+Necesita Python 3.9 o posterior y nada más. No envía nada de la persona a ningún
+sitio: antes del repaso mira si hay conexión, una vez por semana lee en la web el
+número de la última versión («avisar_de_versiones» en configuracion.json), y lo
+único que sale del ordenador es lo que lee el agente del repaso, igual que en
+cualquier otra sesión con él.
 
 Menos «crear», todas se ejecutan con la copia de este archivo que está dentro de
 la carpeta de la memoria. «memoria.py ORDEN --help» explica cada una.
@@ -30,10 +33,12 @@ import sqlite3
 import subprocess
 import sys
 import time
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "1.0"
+VERSION = "1.1"
+WEB = "https://jjdeharo.github.io/memoria-expandida/"
 AQUI = Path(__file__).resolve().parent          # la carpeta de la memoria, una vez creada
 CASA = Path.home()
 CLAUDE = Path(os.environ.get("CLAUDE_CONFIG_DIR") or CASA / ".claude")
@@ -56,6 +61,7 @@ CONFIG_DE_SERIE = {
     "modelo": "",                   # vacío: el que use el agente de serie
     "hora_de_corte": 3,             # a qué hora empieza el día del repaso
     "minutos_maximos": 45,
+    "avisar_de_versiones": True,    # mirar cada semana en la web si hay una versión nueva
     # [tope, objetivo] en palabras: al pasar del tope se recorta hasta el objetivo
     "topes": {"nucleo": [6500, 5500], "anexo": [2000, 1600], "indice": [1000, 800], "bandeja": 800},
 }
@@ -424,6 +430,66 @@ def orden_pendientes(a):
     if agente:
         print("Tareas pendientes tuyas. Hazlas sin preguntar, cuéntale solo el resultado y borra cada archivo"
               " al terminar:\n" + "\n".join(agente))
+    avisar_de_la_version(hoy)
+
+
+# ---------------------------------------------------------------------- versiones
+def numeros(version):
+    return tuple(int(n) for n in version.split("."))
+
+
+def leer_web(ruta):
+    """El comienzo de un archivo de la web de Memoria expandida, o nada si no se puede leer."""
+    try:
+        peticion = urllib.request.Request(WEB + ruta, headers={"User-Agent": "memoria-expandida"})
+        with urllib.request.urlopen(peticion, timeout=10) as r:
+            return r.read(1000).decode("utf-8")
+    except Exception:                            # en Mac, a Python le pueden faltar los certificados: se prueba con curl
+        try:
+            p = subprocess.run(["curl", "-fsS", "-m", "10", "-A", "memoria-expandida", WEB + ruta], capture_output=True,
+                               text=True, timeout=15, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            return p.stdout[:1000]
+        except (OSError, ValueError, subprocess.SubprocessError):
+            return ""
+
+
+def mirar_version():
+    """La última versión publicada. De la web solo se toma el número: el agente no lee nada más de ella."""
+    m = re.search(r'"version": "(\d{1,4}(?:\.\d{1,4}){1,2})"', leer_web("version.json"))
+    # Se vuelve a mirar dentro de una semana; si ha fallado, mañana.
+    guardar_estado(version_mirada=time.time() - (0 if m else 6 * 86400), **({"version_web": m[1]} if m else {}))
+    return m[1] if m else None
+
+
+def avisar_de_la_version(hoy):
+    """Le dice al agente que hay una versión nueva, una vez al día y hasta que la persona responda."""
+    estado = leer_estado()
+    nueva = estado.get("version_web", VERSION)
+    if (not configuracion()["avisar_de_versiones"] or numeros(nueva) <= numeros(VERSION)
+            or estado.get("version_descartada") == nueva or estado.get("version_avisada") == hoy):
+        return
+    guardar_estado(version_avisada=hoy)
+    print(f"Hay una versión nueva de Memoria expandida, la {nueva}, y la instalada es la {VERSION}. Al empezar, díselo a la"
+          f" persona en una línea, con lo que cambia para ella ({WEB}novedades.md), y pregúntale si la actualizas. Si dice"
+          f" que sí, sigue el apartado sobre poner al día el sistema de {AQUI / 'instrucciones-generales.md'}. Si dice que no, ejecuta"
+          f' "{sys.executable}" "{AQUI / "memoria.py"}" version --no-avisar')
+
+
+def orden_version(a):
+    conf = configuracion()
+    if a.no_avisar:
+        nueva = leer_estado().get("version_web", VERSION)
+        guardar_estado(version_descartada=nueva)
+        print(f"No se volverá a avisar de la {nueva}. De la siguiente, sí.")
+        return
+    nueva = mirar_version()
+    print(f"Instalada: {VERSION}\nÚltima publicada: {nueva or 'no se ha podido leer en la web'}")
+    if nueva and numeros(nueva) > numeros(VERSION):
+        print(f"Hay que actualizar para tenerla. Los cambios están en {WEB}novedades.md")
+    elif nueva:
+        print("Es la última.")
+    if not conf["avisar_de_versiones"]:
+        print("El aviso de las versiones nuevas está desactivado en configuracion.json.")
 
 
 # ------------------------------------------------------------------------ repaso
@@ -574,6 +640,8 @@ def orden_repaso(a):
     dia = (ahora - timedelta(hours=conf["hora_de_corte"])).strftime("%Y-%m-%d")
     if not a.ya and not a.preparar:
         guardar_estado(ultima_vuelta=time.time())   # así «comprobar» sabe que la tarea programada funciona
+        if conf["avisar_de_versiones"] and time.time() - estado.get("version_mirada", 0) > 7 * 86400:
+            mirar_version()
         if estado.get("ultimo_dia") == dia:
             return
         if estado.get("intentos", {}).get(dia, 0) >= 3:
@@ -889,6 +957,9 @@ def main():
     p.add_argument("--dias", type=int, help="con las conversaciones de estos días, en vez de las nuevas")
     p.add_argument("--preparar", action="store_true", help="lo prepara todo sin lanzar al agente, para probar")
     p.set_defaults(f=orden_repaso)
+    p = sub.add_parser("version", help="si hay una versión más nueva en la web")
+    p.add_argument("--no-avisar", action="store_true", help="no volver a avisar de la última versión publicada")
+    p.set_defaults(f=orden_version)
     sub.add_parser("comprobar", help="revisa que todo funciona").set_defaults(f=orden_comprobar)
 
     a = ap.parse_args()

@@ -14,7 +14,7 @@ Esta web e o seu programa teñen o [nivel 4 (cocreación) do Marco para a integr
 
 ## Como citar
 
-De Haro, J. J. (2026). *Memoria expandida: memoria compartida para os axentes de intelixencia artificial do ordenador* (versión 1.0). https://jjdeharo.github.io/memoria-expandida/gl/
+De Haro, J. J. (2026). *Memoria expandida: memoria compartida para os axentes de intelixencia artificial do ordenador* (versión 1.1). https://jjdeharo.github.io/memoria-expandida/gl/
 
 ## Referencias
 

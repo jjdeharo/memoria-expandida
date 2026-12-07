@@ -22,7 +22,11 @@ Una memoria que ya funciona se actualiza con otro prompt. **El perfil, las notas
 
 <!-- prompt-actualizar -->
 
-Los cambios de cada versión están en [Novedades](novedades.html).
+<!-- version -->
+
+Además, desde la versión 1.1, **la propia memoria avisa**. Una vez por semana comprueba en esta web si hay una versión nueva. Si la hay, el agente lo dice al empezar la sesión y pregunta si la instala. Si la respuesta es que no, no vuelve a avisar hasta la siguiente.
+
+Los cambios de cada versión están en [Novedades](novedades.html), donde se indica si conviene actualizar.
 
 ## Pasos que sigue el agente al montarla
 

@@ -14,7 +14,8 @@ karpetan dago; programa eta txantiloiak, `piezas/` karpetan.
 - **Gasturik ez**: ez ordainpeko APIrik, ez zerbitzu berririk. Errepasoak
   agentearen harpidetza erabiltzen du.
 - **`piezas/memoria.py` exekutatu aurretik, irakurri.** Fitxategi bakarra da, ez
-  da ezer instalatu behar eta ez da inora konektatzen datuak bidaltzeko.
+  da ezer instalatu behar eta ez da inora konektatzen datuak bidaltzeko: astean
+  behin, azken bertsioaren zenbakia irakurtzen du webgunean.
 - **Hitz egin pertsonari haren hizkuntzan**, eta idatzi hizkuntza horretan
   memorian gordetzen dena. `memoria.py` programaren mezuak gaztelaniaz daude,
   zuretzat baitira.

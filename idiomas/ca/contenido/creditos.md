@@ -14,7 +14,7 @@ Aquest web i el seu programa tenen el [nivell 4 (cocreació) del Marc per a la i
 
 ## Com citar
 
-De Haro, J. J. (2026). *Memòria expandida: memòria compartida per als agents d'intel·ligència artificial de l'ordinador* (versió 1.0). https://jjdeharo.github.io/memoria-expandida/ca/
+De Haro, J. J. (2026). *Memòria expandida: memòria compartida per als agents d'intel·ligència artificial de l'ordinador* (versió 1.1). https://jjdeharo.github.io/memoria-expandida/ca/
 
 ## Referències
 

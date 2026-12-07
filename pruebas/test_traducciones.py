@@ -14,9 +14,9 @@ RAIZ = Path(__file__).parent.parent
 IDIOMAS = [os.environ["IDIOMA"]] if os.environ.get("IDIOMA") else ["ca", "gl", "eu", "en"]
 # Órdenes, rutas, claves y marcas que entiende el programa: no se traducen.
 LITERALES = ["{MEMORIA}", "{PYTHON}", "{CONVERSACIONES}", "{DESDE}", "{CARPETA}", "{NOTAS}", "{PROYECTOS}", "{TAMANOS}", "{PASADA}",
-             "{HOY}", "{ZIP}", "{VERSION}", "<!-- rellenar -->", "[memoria-expandida: repaso diario]", "<!-- capas -->", "<!-- prompt-montar -->",
+             "{HOY}", "{ZIP}", "{VERSION}", "{FECHA}", "<!-- version -->", "`avisar_de_versiones`", "<!-- rellenar -->", "[memoria-expandida: repaso diario]", "<!-- capas -->", "<!-- prompt-montar -->",
              "<!-- prompt-actualizar -->", "<!-- montaje-ia -->", "<!-- piezas -->", "{#ya-existe}", "memoria.py crear", "memoria.py conectar",
-             "memoria.py desconectar", "memoria.py buscar", "memoria.py comprobar", "repaso --ya", "repaso --preparar", "--version",
+             "memoria.py desconectar", "memoria.py buscar", "memoria.py comprobar", "memoria.py\" version", "--no-avisar", "repaso --ya", "repaso --preparar", "--version",
              "    tarea: ", "    para: persona", "    desde: 2027", "`tarea`", "`desde`", "`persona`", "`agente`", "`agente_del_repaso`",
              "`programa_del_agente`", "`proyectos`", "`modelo`", "`autoMemoryDirectory`", "`cleanupPeriodDays`", "configuracion.json",
              "instrucciones-generales.md", "repaso-instrucciones.md", "nucleo.md", "entradas.md", "archivo.md", "MEMORY.md", "AGENTS.md",

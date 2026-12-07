@@ -14,7 +14,8 @@ persona. Llegeix-les senceres abans de començar. L'explicació del sistema és 
 - **Sense despeses**: res d'API de pagament ni de serveis nous. El repàs fa servir
   la subscripció de l'agent.
 - **Abans d'executar `piezas/memoria.py`, llegeix-lo.** És un sol fitxer, no
-  necessita instal·lar res i no es connecta enlloc per enviar dades.
+  necessita instal·lar res i no es connecta enlloc per enviar dades: un cop per
+  setmana llegeix al web el número de l'última versió.
 - **Parla-li en la seva llengua**, i escriu-hi el que es desi a la memòria. Els
   missatges de `memoria.py` són en castellà, perquè són per a tu.
 - Explica-li en una línia per on vas en cada pas.

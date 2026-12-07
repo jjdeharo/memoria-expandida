@@ -14,7 +14,7 @@ Webgune honek eta haren programak [Hezkuntza-zereginetan IA sortzailea integratz
 
 ## Nola aipatu
 
-De Haro, J. J. (2026). *Memoria hedatua: ordenagailuko adimen artifizialeko agenteentzako memoria partekatua* (1.0 bertsioa). https://jjdeharo.github.io/memoria-expandida/eu/
+De Haro, J. J. (2026). *Memoria hedatua: ordenagailuko adimen artifizialeko agenteentzako memoria partekatua* (1.1 bertsioa). https://jjdeharo.github.io/memoria-expandida/eu/
 
 ## Erreferentziak
 

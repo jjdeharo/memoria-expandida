@@ -22,6 +22,8 @@
   "montar_nota": "Agentean kopiatzen da; agenteak fitxategiak deskargatzen ditu, memoria sortzen du eta jakin ezin dituen datuak baino ez ditu galdetzen.",
   "actualizar": "Lehendik dagoena eguneratu",
   "actualizar_nota": "Blogeko artikuluarekin muntatutako memoria baterako ere balio du. Profila, oharrak eta zereginak mantendu egiten dira.",
+  "version_nota": "Azken bertsioa {VERSION} da ({FECHA}). Memoria egunean dagoen jakiteko, agenteari galdetzen zaio:",
+  "version_pregunta": "Memoria hedatuaren azken bertsioa daukat?",
   "copiar": "Kopiatu",
   "copiado": "Kopiatuta",
   "no_copiado": "Ezin izan da kopiatu",
@@ -29,7 +31,7 @@
   "descargar_todo": "Dena pakete batean deskargatu",
   "portada_bloques": [
     ["Zer behar den", "<a href=\"montaje.html\">Ordenagailuan instalatutako agente bat</a> besterik ez da behar, hala nola Claude Code, Codex edo Antigravity; ez da zerbitzaririk behar, ezta agentearen harpidetzaz beste gasturik ere."],
-    ["{VERSION} bertsioa", "<a href=\"novedades.html\">Berritasunetan</a> bertsio bakoitzaren aldaketak azaltzen dira, lehendik muntatutako memoria bat eguneratzea komeni den erabakitzeko."],
+    ["{VERSION} bertsioa", "Memoriak berak abisatzen du bertsio berri bat dagoenean. <a href=\"novedades.html\">Berritasunetan</a> bertsio bakoitzaren aldaketak azaltzen dira, eguneratzea komeni den erabakitzeko."],
     ["AArentzako fitxategiak", "Testu guztiak Markdown formatuan ere badaude, <a href=\"index.md\">AArentzako aurkibide</a> batekin, bai eta <a href=\"memoria-expandida.zip\">deskargatzeko pakete</a> batean bilduta ere, programarekin batera."]
   ],
   "archivos": [

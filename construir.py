@@ -52,6 +52,18 @@ def archivo_de(ruta):
     return PIEZAS / ruta if not ruta.startswith("plantillas/") else PLANTILLAS / ruta.removeprefix("plantillas/")
 
 
+def fecha_version():
+    """La fecha de la versión actual, que es la primera de las novedades."""
+    m = re.search(r"^## (.*?) \((.+)\)$", leer("novedades")[1], re.M)
+    if VERSION not in m[1].split():
+        sys.exit(f"Falta la versión {VERSION} en las novedades ({IDIOMA})")
+    return m[2]
+
+
+def version_nota():
+    return T["version_nota"].replace("{VERSION}", VERSION).replace("{FECHA}", fecha_version())
+
+
 def prompt(clave):
     return T[f"prompt_{clave}"].replace("{ZIP}", f"{URL}memoria-expandida.zip")
 
@@ -104,11 +116,17 @@ def caja_prompt(clave):
             f'<p id="{clave}">{html.escape(prompt(clave))}</p></div>')
 
 
+def caja_version():
+    """La última versión y la pregunta para saber si es la que se tiene."""
+    return (f'<div class="version"><p class="nota">{version_nota()}</p>'
+            f'<p class="pregunta"><span id="pregunta-version">{T["version_pregunta"]}</span>{boton_copiar("pregunta-version")}</p></div>')
+
+
 def dos_opciones():
     """La portada: montarla por primera vez o actualizar la que ya hay. Se elige sin JavaScript."""
     claves = ("montar", "actualizar")
     botones = "".join(f'<label><input type="radio" name="opcion" id="elige-{c}"{" checked" if c == "montar" else ""}><span>{T[c]}</span></label>' for c in claves)
-    cajas = "".join(f'<div class="opcion opcion-{c}">{caja_prompt(c)}<p class="nota">{T[c + "_nota"]}</p></div>' for c in claves)
+    cajas = "".join(f'<div class="opcion opcion-{c}">{caja_prompt(c)}<p class="nota">{T[c + "_nota"]}</p>{caja_version() if c == "actualizar" else ""}</div>' for c in claves)
     return (f'<div class="opciones"><fieldset class="elegir"><legend class="oculto">{T["elegir"]}</legend>{botones}</fieldset>'
             f'<div class="cajas">{cajas}</div></div>')
 
@@ -257,6 +275,7 @@ def pagina(nombre):
     cuerpo = a_html(texto)
     for marca, contenido in {"capas": lambda: f'<div class="nube">{dibujo_capas()}</div>',
                              "prompt-montar": lambda: caja_prompt("montar"), "prompt-actualizar": lambda: caja_prompt("actualizar"),
+                             "version": caja_version,
                              "montaje-ia": montaje_plegado, "piezas": lista_piezas}.items():
         if f"<!-- {marca} -->" in cuerpo:
             cuerpo = cuerpo.replace(f"<!-- {marca} -->", contenido())
@@ -289,6 +308,7 @@ def en_markdown(nombre):
     for marca, contenido in {
         "capas": f"{capas}\n\n{T['capas_repaso_md']}",
         "prompt-montar": f"```\n{prompt('montar')}\n```", "prompt-actualizar": f"```\n{prompt('actualizar')}\n```",
+        "version": f"{version_nota()}\n\n```\n{T['version_pregunta']}\n```",
         "montaje-ia": T["montaje_md"], "piezas": f"{T['todo_junto_md']}\n\n{piezas}"}.items():
         texto = texto.replace(f"<!-- {marca} -->", contenido)
     texto = re.sub(r"\]\(([\w-]+)\.html(?:#[\w-]+)?\)", r"](\1.md)", texto).strip()
@@ -376,6 +396,8 @@ def main():
     for idioma in IDIOMAS:
         generar(idioma)
     shutil.copy(RAIZ_SITIO / "index.md", RAIZ_SITIO / "llms.txt")
+    # Lo lee memoria.py en cada ordenador para saber si hay una versión nueva: no cambiar la ruta ni el formato (ADR 5).
+    (RAIZ_SITIO / "version.json").write_text(json.dumps({"version": VERSION}) + "\n", encoding="utf-8")
     (RAIZ_SITIO / ".nojekyll").touch()
     direcciones = "".join(f"<url><loc>{RAIZ_URL}{'' if i == 'es' else i + '/'}{'' if p == 'index' else p + '.html'}</loc></url>" for i in IDIOMAS for p in ["index", *PAGINAS])
     (RAIZ_SITIO / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{direcciones}</urlset>', encoding="utf-8")

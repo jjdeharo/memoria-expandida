@@ -6,6 +6,8 @@ resumen: The privacy of the conversations, backups and the limits of the system.
 
 All the memory files are on the computer itself, and the program does not send them anywhere. However, **agents rely on models that run on the internet**: every document they read reaches the company that provides them, just as in any other conversation with them. This includes the profile, in every session, and the day’s conversations, in the review.
 
+The program itself checks this website, **once a week**, for a new version. It only reads the number of the latest version and sends no data about the user or their memory, although GitHub, which hosts the website, may log the connection address, as with any visit. The check can be turned off by asking the agent.
+
 For this reason, it is best not to keep other people’s data in the memory. In the case of teachers, **no student data** should reach an agent, not even through the memory.
 
 ## Backups

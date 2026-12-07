@@ -73,3 +73,8 @@ Eguneroko errepasoaren proposamenak aplikatu gabe daudenean, berrikusi galdetu g
 Pertsonak memoria eguneratzeko eskatzen badu, deskargatu
 https://jjdeharo.github.io/memoria-expandida/eu/memoria-expandida.zip eta jarraitu
 barruan dagoen `ACTUALIZAR.md` fitxategiari.
+
+Zer bertsio duen edo azkena den galdetzen badu, exekutatu
+`"{PYTHON}" "{MEMORIA}/memoria.py" version`. Bertsio berrien abisurik nahi ez
+badu, jarri `avisar_de_versiones` balioa `false` gisa `configuracion.json`
+fitxategian.

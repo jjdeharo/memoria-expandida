@@ -6,6 +6,8 @@ resumen: A privacidade das conversas, a copia de seguridade e os límites do sis
 
 Todos os ficheiros da memoria están no propio ordenador, e o programa non os envía a ningún sitio. Porén, **os axentes funcionan con modelos que están en Internet**: cada documento que len chega á empresa que os ofrece, igual que en calquera outra conversa con eles. Isto inclúe o perfil, en cada sesión, e as conversas do día, no repaso.
 
+Pola súa banda, o programa comproba nesta web, **unha vez por semana**, se hai unha versión nova. Só le o número da última versión e non envía ningún dato da persoa nin da súa memoria, aínda que GitHub, onde está aloxada a web, pode rexistrar o enderezo de conexión, como en calquera visita. A comprobación desactívase pedíndollo ao axente.
+
 Por este motivo non convén gardar na memoria datos doutras persoas. No caso do profesorado, **ningún dato do alumnado** debe chegar a un axente, tampouco a través da memoria.
 
 ## A copia de seguridade

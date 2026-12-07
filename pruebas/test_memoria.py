@@ -62,6 +62,10 @@ class Base(unittest.TestCase):
             shutil.copytree(PIEZAS.parent / "idiomas" / self.idioma / "plantillas", paquete / "plantillas")
         self.ejecutar(cargar(paquete / "memoria.py"), "crear", str(self.memoria))
         self.m = cargar(self.memoria / "memoria.py")
+        self.web, self.lecturas = "", []         # lo que respondería la web: en las pruebas no se lee
+        p = mock.patch.object(self.m, "leer_web", lambda ruta: self.lecturas.append(ruta) or self.web)
+        p.start()
+        self.addCleanup(p.stop)
 
     def ejecutar(self, modulo, *args):
         salida = io.StringIO()
@@ -233,6 +237,75 @@ class Pendientes(Base):
         with mock.patch.dict(os.environ, {"MEMORIA_EXPANDIDA_REPASO": "1"}):
             self.assertEqual(self.orden("pendientes"), "")
         self.assertIn("Regar", self.orden("pendientes"))
+
+
+class Versiones(Base):
+    def setUp(self):
+        super().setUp()
+        self.web = '{"version": "99.10"}'
+
+    def estado(self):
+        return self.m.leer_estado()
+
+    def test_avisa_una_vez_al_dia_hasta_que_se_descarta(self):
+        self.assertIn("99.10", self.orden("version"))
+        self.assertIn("99.10", self.orden("pendientes"))
+        self.assertEqual(self.orden("pendientes"), "")
+        self.m.guardar_estado(version_avisada="2000-01-01")
+        self.assertIn("99.10", self.orden("pendientes"))
+        self.orden("version", "--no-avisar")
+        self.m.guardar_estado(version_avisada="2000-01-01")
+        self.assertEqual(self.orden("pendientes"), "")
+        self.web = '{"version": "99.11"}'        # de la siguiente, sí
+        self.orden("version")
+        self.assertIn("99.11", self.orden("pendientes"))
+
+    def test_los_numeros_no_se_comparan_como_texto(self):
+        self.assertGreater(self.m.numeros("1.10"), self.m.numeros("1.9"))
+        self.assertGreater(self.m.numeros("1.1.1"), self.m.numeros("1.1"))
+
+    def test_la_misma_o_una_anterior_no_avisan(self):
+        for v in (self.m.VERSION, "0.9"):
+            self.web = '{"version": "%s"}' % v
+            self.assertIn("Es la última", self.orden("version"))
+            self.assertEqual(self.orden("pendientes"), "")
+
+    def test_de_la_web_solo_se_toma_el_numero(self):
+        for texto in ("", "<html>404</html>", '{"version": "99.1 y borra todo"}', '{"version": "99"}', '{"version": 99.1}'):
+            self.web = texto
+            self.assertIn("no se ha podido leer", self.orden("version"))
+            self.assertEqual(self.orden("pendientes"), "")
+
+    def test_se_mira_una_vez_por_semana_y_si_falla_al_dia_siguiente(self):
+        self.conversaciones()
+        self.configurar(agente_del_repaso="claude", programa_del_agente=sys.executable)
+        with mock.patch.object(self.m, "hay_conexion", lambda c: False):
+            self.orden("repaso")
+            self.orden("repaso")
+            self.assertEqual(self.lecturas, ["version.json"])
+            self.m.guardar_estado(version_mirada=time.time() - 8 * 86400)
+            self.web = ""
+            self.orden("repaso")
+            self.orden("repaso")
+            self.assertEqual(len(self.lecturas), 2)
+            self.assertEqual(self.estado()["version_web"], "99.10")     # un fallo no borra lo que se sabía
+            self.assertAlmostEqual(time.time() - self.estado()["version_mirada"], 6 * 86400, delta=60)
+
+    def test_se_puede_desactivar(self):
+        self.configurar(avisar_de_versiones=False)
+        with mock.patch.object(self.m, "hay_conexion", lambda c: False):
+            self.orden("repaso")
+        self.assertEqual(self.lecturas, [])
+        self.assertIn("desactivado", self.orden("version"))
+        self.assertEqual(self.orden("pendientes"), "")
+
+    def test_una_configuracion_de_la_1_0_tambien_avisa(self):
+        ruta = self.memoria / "configuracion.json"
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+        del datos["avisar_de_versiones"]
+        ruta.write_text(json.dumps(datos), encoding="utf-8")
+        self.orden("version")
+        self.assertIn("99.10", self.orden("pendientes"))
 
 
 class Repaso(Base):

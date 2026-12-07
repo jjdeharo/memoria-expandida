@@ -70,3 +70,7 @@ Quan hi hagi propostes del repàs diari sense aplicar, revisa-les sense pregunta
 Si la persona demana actualitzar la memòria, descarrega
 https://jjdeharo.github.io/memoria-expandida/ca/memoria-expandida.zip i segueix
 el fitxer `ACTUALIZAR.md` que hi ha a dins.
+
+Si pregunta quina versió té o si és l'última, executa
+`"{PYTHON}" "{MEMORIA}/memoria.py" version`. Si no vol que se l'avisi de les
+versions noves, posa `avisar_de_versiones` a `false` a `configuracion.json`.

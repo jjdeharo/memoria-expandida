@@ -22,6 +22,8 @@
   "montar_nota": "Se copia en el agente, que descarga los archivos, crea la memoria y pregunta solo los datos que no puede saber.",
   "actualizar": "Actualizar la que ya existe",
   "actualizar_nota": "Sirve también para una memoria montada con el artículo del blog. El perfil, las notas y las tareas se conservan.",
+  "version_nota": "La última versión es la {VERSION}, del {FECHA}. Para saber si la memoria está al día, se le pregunta al agente:",
+  "version_pregunta": "¿Tengo la última versión de Memoria expandida?",
   "copiar": "Copiar",
   "copiado": "Copiado",
   "no_copiado": "No se ha podido copiar",
@@ -29,7 +31,7 @@
   "descargar_todo": "Descargar todo en un paquete",
   "portada_bloques": [
     ["Requisitos", "Solo hace falta un <a href=\"montaje.html\">agente instalado en el ordenador</a>, como Claude Code, Codex o Antigravity, sin ningún servidor ni más gasto que su suscripción."],
-    ["Versión {VERSION}", "En las <a href=\"novedades.html\">novedades</a> se explican los cambios de cada versión, para decidir si conviene actualizar una memoria ya montada."],
+    ["Versión {VERSION}", "La propia memoria avisa cuando hay una versión nueva. En las <a href=\"novedades.html\">novedades</a> se explican los cambios de cada una, para decidir si conviene actualizar."],
     ["Archivos para la IA", "Todos los textos están también en Markdown, con un <a href=\"index.md\">índice para la IA</a>, y reunidos con el programa en un <a href=\"memoria-expandida.zip\">paquete para descargar</a>."]
   ],
   "archivos": [

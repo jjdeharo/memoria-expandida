@@ -4,6 +4,13 @@ resumen: Els canvis de cada versió.
 ---
 Una memòria ja muntada es posa al dia amb la [indicació per actualitzar-la](montaje.html#ya-existe).
 
+## Versió 1.1 (7 de desembre de 2026)
+
+**Convé actualitzar**, ja que la versió anterior no avisa quan n'hi ha una de nova. No cal fer res més.
+
+- **La memòria avisa de les versions noves.** Un cop per setmana comprova en aquest web si n'hi ha cap. Si n'hi ha, l'agent ho diu en començar la sessió i pregunta si la instal·la.
+- **Es pot preguntar a l'agent** en qualsevol moment si la versió instal·lada és l'última.
+
 ## Versió 1.0 (desembre de 2026)
 
 És la primera versió publicada com a web. Respecte al sistema que descriu l'article:

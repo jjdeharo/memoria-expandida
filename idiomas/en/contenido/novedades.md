@@ -4,6 +4,13 @@ resumen: The changes in each version.
 ---
 An existing memory is updated with the [update prompt](montaje.html#ya-existe).
 
+## Version 1.1 (7 December 2026)
+
+**Updating is recommended**, because the previous version does not give notice of new ones. Nothing else needs to be done.
+
+- **The memory gives notice of new versions.** Once a week it checks this website for one. If there is one, the agent says so at the start of the session and asks whether to install it.
+- **The agent can be asked** at any time whether the installed version is the latest.
+
 ## Version 1.0 (December 2026)
 
 This is the first version published as a website. Compared with the system described in the article:

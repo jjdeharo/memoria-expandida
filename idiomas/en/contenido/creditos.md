@@ -14,7 +14,7 @@ This website and its program are at [level 4 (co-creation) of MIAE, a framework 
 
 ## How to cite
 
-De Haro, J. J. (2026). *Expanded Memory: shared memory for artificial intelligence agents on the same computer* (version 1.0). https://jjdeharo.github.io/memoria-expandida/en/
+De Haro, J. J. (2026). *Expanded Memory: shared memory for artificial intelligence agents on the same computer* (version 1.1). https://jjdeharo.github.io/memoria-expandida/en/
 
 ## References
 

@@ -22,6 +22,8 @@
   "montar_nota": "Es copia a l'agent, que descarrega els fitxers, crea la memòria i pregunta només les dades que no pot saber.",
   "actualizar": "Actualitzar la que ja existeix",
   "actualizar_nota": "Serveix també per a una memòria muntada amb l'article del blog. El perfil, les notes i les tasques es conserven.",
+  "version_nota": "L'última versió és la {VERSION}, del {FECHA}. Per saber si la memòria està al dia, es pregunta a l'agent:",
+  "version_pregunta": "Tinc l'última versió de Memòria expandida?",
   "copiar": "Copia",
   "copiado": "S'ha copiat",
   "no_copiado": "No s'ha pogut copiar",
@@ -29,7 +31,7 @@
   "descargar_todo": "Descarrega-ho tot en un paquet",
   "portada_bloques": [
     ["Requisits", "Només cal un <a href=\"montaje.html\">agent instal·lat a l'ordinador</a>, com ara Claude Code, Codex o Antigravity, sense cap servidor ni més despesa que la seva subscripció."],
-    ["Versió {VERSION}", "A les <a href=\"novedades.html\">novetats</a> s'expliquen els canvis de cada versió, per decidir si convé actualitzar una memòria ja muntada."],
+    ["Versió {VERSION}", "La memòria mateixa avisa quan hi ha una versió nova. A les <a href=\"novedades.html\">novetats</a> s'expliquen els canvis de cadascuna, per decidir si convé actualitzar."],
     ["Fitxers per a la IA", "Tots els textos són també en Markdown, amb un <a href=\"index.md\">índex per a la IA</a>, i reunits amb el programa en un <a href=\"memoria-expandida.zip\">paquet per descarregar</a>."]
   ],
   "archivos": [

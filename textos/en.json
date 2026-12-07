@@ -22,6 +22,8 @@
   "montar_nota": "Paste it into the agent, which downloads the files, creates the memory and asks only for information it has no way of knowing.",
   "actualizar": "Update an existing one",
   "actualizar_nota": "This also works for a memory set up with the blog article. The profile, notes and tasks are kept.",
+  "version_nota": "The latest version is {VERSION} ({FECHA}). To find out whether the memory is up to date, ask the agent:",
+  "version_pregunta": "Do I have the latest version of Expanded Memory?",
   "copiar": "Copy",
   "copiado": "Copied",
   "no_copiado": "Could not copy",
@@ -29,7 +31,7 @@
   "descargar_todo": "Download everything in one package",
   "portada_bloques": [
     ["Requirements", "All that is needed is an <a href=\"montaje.html\">agent installed on the computer</a>, such as Claude Code, Codex or Antigravity, with no server and no cost beyond its subscription."],
-    ["Version {VERSION}", "The <a href=\"novedades.html\">What’s new</a> page explains the changes in each version, to help decide whether to update an existing memory."],
+    ["Version {VERSION}", "The memory itself gives notice when there is a new version. The <a href=\"novedades.html\">What’s new</a> page explains the changes in each one, to help decide whether to update."],
     ["Files for AI", "All the texts are also available in Markdown, with an <a href=\"index.md\">index for AI</a>, and are bundled with the program in a <a href=\"memoria-expandida.zip\">downloadable package</a>."]
   ],
   "archivos": [

@@ -22,7 +22,11 @@ Unha memoria que xa funciona actualízase con outro *prompt*. **O perfil, as not
 
 <!-- prompt-actualizar -->
 
-Os cambios de cada versión están en [Novidades](novedades.html).
+<!-- version -->
+
+Ademais, desde a versión 1.1, **a propia memoria avisa**. Unha vez por semana comproba nesta web se hai unha versión nova. Se a hai, o axente dio ao comezar a sesión e pregunta se a instala. Se a resposta é que non, non volve avisar ata a seguinte.
+
+Os cambios de cada versión están en [Novidades](novedades.html), onde se indica se convén actualizar.
 
 ## Pasos que segue o axente ao montala
 

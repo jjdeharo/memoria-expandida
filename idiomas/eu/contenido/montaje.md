@@ -22,7 +22,11 @@ Martxan dagoen memoria bat beste *prompt* batekin eguneratzen da. **Profila, oha
 
 <!-- prompt-actualizar -->
 
-Bertsio bakoitzaren aldaketak [Berritasunak](novedades.html) orrian daude.
+<!-- version -->
+
+Gainera, 1.1 bertsiotik aurrera, **memoriak berak abisatzen du**. Astean behin, webgune honetan bertsio berririk dagoen egiaztatzen du. Baldin badago, agenteak saioaren hasieran esaten du, eta instalatu nahi den galdetzen du. Erantzuna ezezkoa bada, ez du berriro abisatzen hurrengo bertsiora arte.
+
+Bertsio bakoitzaren aldaketak [Berritasunak](novedades.html) orrian daude, eta han adierazten da eguneratzea komeni den.
 
 ## Agenteak memoria muntatzeko egiten dituen urratsak
 
