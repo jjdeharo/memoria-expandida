@@ -2,7 +2,7 @@
   "idioma": "Català",
   "nombre": "Memòria expandida",
   "lema": "Memòria compartida per als agents d'intel·ligència artificial de l'ordinador",
-  "resumen": "Els agents d'IA comencen cada sessió sense recordar l'anterior. Amb Memòria expandida, els criteris de la persona i l'estat de la seva feina queden desats a l'ordinador, i tots els agents els comparteixen.",
+  "resumen": "Amb Memòria expandida, tots els agents d'IA de l'ordinador, com ara Claude Code, Codex o Antigravity, comparteixen coneixements i experiència a través d'una memòria de quatre capes. Normalment, cada sessió comença sense recordar l'anterior. Amb aquesta memòria, una correcció feta a un agent serveix també per als altres.",
   "menu": {"como-funciona": "Com funciona", "montaje": "Muntar o actualitzar", "piezas": "Peces", "novedades": "Novetats"},
   "temas": {"como-funciona": "Visió general", "perfil": "El perfil", "notas": "Les notes", "wiki": "El wiki dels projectes", "conversaciones": "Les converses", "repaso": "El repàs diari", "donde-va-cada-cosa": "El repartiment de la informació", "precauciones": "Límits i precaucions"},
   "capas": {

@@ -2,7 +2,7 @@
   "idioma": "Euskara",
   "nombre": "Memoria hedatua",
   "lema": "Ordenagailuko adimen artifizialeko agenteentzako memoria partekatua",
-  "resumen": "AA agenteek aurreko saioa gogoratu gabe hasten dute saio bakoitza. Memoria hedatuarekin, pertsonaren irizpideak eta haren lanaren egoera ordenagailuan gordeta geratzen dira, eta agente guztiek partekatzen dituzte.",
+  "resumen": "Memoria hedatuarekin, ordenagailuko AA agente guztiek (Claude Code, Codex edo Antigravity, adibidez) ezagutzak eta esperientzia partekatzen dituzte lau geruzako memoria baten bidez. Normalean, saio bakoitza aurrekoa gogoratu gabe hasten da. Memoria honekin, agente bati egindako zuzenketa besteentzat ere baliagarria da.",
   "menu": {"como-funciona": "Nola funtzionatzen duen", "montaje": "Muntatu edo eguneratu", "piezas": "Piezak", "novedades": "Berritasunak"},
   "temas": {"como-funciona": "Ikuspegi orokorra", "perfil": "Profila", "notas": "Oharrak", "wiki": "Proiektuen wikia", "conversaciones": "Elkarrizketak", "repaso": "Eguneroko errepasoa", "donde-va-cada-cosa": "Informazioaren banaketa", "precauciones": "Mugak eta arreta-neurriak"},
   "capas": {

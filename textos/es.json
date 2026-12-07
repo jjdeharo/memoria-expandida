@@ -2,7 +2,7 @@
   "idioma": "Castellano",
   "nombre": "Memoria expandida",
   "lema": "Memoria compartida para los agentes de inteligencia artificial del ordenador",
-  "resumen": "Los agentes de IA empiezan cada sesión sin recordar la anterior. Con Memoria expandida, los criterios de la persona y el estado de su trabajo quedan guardados en el ordenador, y todos los agentes los comparten.",
+  "resumen": "Con Memoria expandida, todos los agentes de IA del ordenador, como Claude Code, Codex o Antigravity, comparten conocimientos y experiencia a través de una memoria de cuatro capas. Normalmente, cada sesión empieza sin recordar la anterior. Con esta memoria, una corrección hecha a un agente sirve también para los demás.",
   "menu": {"como-funciona": "Cómo funciona", "montaje": "Montar o actualizar", "piezas": "Piezas", "novedades": "Novedades"},
   "temas": {"como-funciona": "Visión general", "perfil": "El perfil", "notas": "Las notas", "wiki": "La wiki de los proyectos", "conversaciones": "Las conversaciones", "repaso": "El repaso diario", "donde-va-cada-cosa": "El reparto de la información", "precauciones": "Límites y precauciones"},
   "capas": {

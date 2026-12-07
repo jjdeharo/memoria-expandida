@@ -5,10 +5,10 @@ Memoria compartida para los agentes de inteligencia artificial del ordenador
 
 **Web:** https://jjdeharo.github.io/memoria-expandida/
 
-Los agentes empiezan cada sesión sin recordar la anterior. Con Memoria expandida,
-los criterios de la persona y el estado de su trabajo quedan guardados en el
-ordenador, en cuatro capas (perfil, notas, wiki de los proyectos y
-conversaciones), y un repaso diario las mantiene al día.
+Todos los agentes comparten conocimientos y experiencia a través de una memoria de
+cuatro capas (perfil, notas, wiki de los proyectos y conversaciones), que un repaso
+diario mantiene al día. Normalmente, cada sesión empieza sin recordar la anterior. Con
+esta memoria, una corrección hecha a un agente sirve también para los demás.
 
 ## Montarla por primera vez
 

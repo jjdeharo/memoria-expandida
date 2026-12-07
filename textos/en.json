@@ -2,7 +2,7 @@
   "idioma": "English",
   "nombre": "Expanded Memory",
   "lema": "Shared memory for artificial intelligence agents on the same computer",
-  "resumen": "AI agents start each session with no memory of the last one. With Expanded Memory, the user’s preferences and the state of their work are stored on the computer, and all the agents share them.",
+  "resumen": "With Expanded Memory, all the AI agents on the computer, such as Claude Code, Codex or Antigravity, share knowledge and experience through a four-layer memory. Normally, each session starts with no memory of the last one. With this memory, a correction made to one agent also benefits the others.",
   "menu": {"como-funciona": "How it works", "montaje": "Set up or update", "piezas": "Components", "novedades": "What’s new"},
   "temas": {"como-funciona": "Overview", "perfil": "The profile", "notas": "The notes", "wiki": "The project wiki", "conversaciones": "The conversations", "repaso": "The daily review", "donde-va-cada-cosa": "Where information goes", "precauciones": "Limits and precautions"},
   "capas": {
