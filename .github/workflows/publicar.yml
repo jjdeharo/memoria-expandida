@@ -1,6 +1,7 @@
 name: Publicar
-# Se lanza a mano hasta que la web sea pública; después, con cada cambio en main.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
