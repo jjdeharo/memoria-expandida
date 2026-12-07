@@ -1,15 +1,15 @@
 /* Memoria expandida. Sin bibliotecas: la tipografía está en recursos/fuentes.
-   En el tema claro todo es claro; en el oscuro, la cabecera y la portada son de noche. */
+   En el tema claro todo es claro; en el oscuro, todo es oscuro. */
 @font-face { font-family: "Nunito"; src: url("fuentes/nunito-wght-normal.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
 @font-face { font-family: "Nunito"; src: url("fuentes/nunito-wght-italic.woff2") format("woff2"); font-weight: 200 1000; font-style: italic; font-display: swap; }
 
 :root { --fondo: #faf9fe; --hoja: #fff; --tinta: #1b2047; --suave: #565b80; --raya: #dcd8ec; --acento: #5a35a0; --nube: #efeaff; --codigo: #f1eefa;
   /* Cabecera y portada */
   --cielo-1: #f0ebff; --cielo-2: #ede7ff; --cielo-3: #e2d9fc; --cielo-tinta: #1b2047; --cielo-suave: #474c74; --cielo-raya: #6a55a866; --cielo-toque: #5a35a01a;
-  --luna: #e09a00; --teclado: #98a0b3; --destaca: #5a35a0; --elige-raya: #8468cf; --elige: #5a35a0; --elige-tinta: #fff; --caja: #ffffffb8; --caja-raya: #c9bcf0; --copia: #5a35a0; --copia-tinta: #fff; --sueno: #fff; color-scheme: light; }
+  --vaiven: #7a3e9d; --teclado: #98a0b3; --destaca: #5a35a0; --elige-raya: #8468cf; --elige: #5a35a0; --elige-tinta: #fff; --caja: #ffffffb8; --caja-raya: #c9bcf0; --copia: #5a35a0; --copia-tinta: #fff; --capas: #fff; color-scheme: light; }
 :root[data-theme="dark"] { --fondo: #10163a; --hoja: #182050; --tinta: #e9e9f8; --suave: #b1b4d6; --raya: #323a70; --acento: #c8b4ff; --nube: #222a5f; --codigo: #0b1130;
   --cielo-1: #0b1330; --cielo-2: #1b2552; --cielo-3: #2d2a5e; --cielo-tinta: #f1f0ff; --cielo-suave: #cfd0ee; --cielo-raya: #ffffff55; --cielo-toque: #ffffff22;
-  --luna: #ffe7a3; --teclado: #d3d8e2; --destaca: #ffe7a3; --elige-raya: #cfc6ff; --elige: #efeaff; --elige-tinta: #1b2047; --caja: #ffffff14; --caja-raya: #ffffff40; --copia: #ffe7a3; --copia-tinta: #1b2047; --sueno: #efeaff; color-scheme: dark; }
+  --vaiven: #c8b4ff; --teclado: #d3d8e2; --destaca: #ffe7a3; --elige-raya: #cfc6ff; --elige: #efeaff; --elige-tinta: #1b2047; --caja: #ffffff14; --caja-raya: #ffffff40; --copia: #ffe7a3; --copia-tinta: #1b2047; --capas: #efeaff; color-scheme: dark; }
 @view-transition { navigation: auto; }
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 106.25%; -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; scroll-padding-top: 1rem; }
@@ -65,15 +65,12 @@ h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; font-weight: 800; }
 .presenta > p:not([class]) { margin: .8rem 0 1.1rem; }
 .nota { font-size: .92rem; color: var(--cielo-suave); margin: .6rem 0 0; }
 .nube { background: var(--nube); border-radius: 2.6rem; padding: 1.5rem; }
-.cielo .nube { background: var(--sueno); }
-/* Tres agentes dormidos que comparten el mismo sueño */
-.durmientes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 2.6rem clamp(.5rem, 3vw, 2rem) 0; }
-.durmientes > span { position: relative; display: block; }
-.portatil { display: block; width: 100%; max-width: 8.6rem; margin: 0 auto; }
-.durmientes i { position: absolute; border-radius: 50%; background: var(--sueno); translate: -50% 0; left: 50%; }
-.durmientes i:nth-child(1) { width: .5rem; height: .5rem; bottom: calc(100% + .35rem); }
-.durmientes i:nth-child(2) { width: .8rem; height: .8rem; bottom: calc(100% + 1.1rem); margin-left: .25rem; }
-.durmientes i:nth-child(3) { width: 1.2rem; height: 1.2rem; bottom: calc(100% + 2.1rem); }
+.cielo .nube { background: var(--capas); }
+/* Los agentes que comparten la memoria: leen de ella y escriben en ella */
+.agentes { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 2vw, 1rem); margin: 0; padding: .5rem 0 0; }
+.agentes li { display: grid; justify-items: center; text-align: center; margin: 0; font-weight: 700; font-size: .95rem; line-height: 1.3; }
+.vaiven { width: 1.35rem; height: 2.9rem; margin-bottom: .5rem; fill: none; stroke: var(--vaiven); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.grupo { display: block; width: 100%; max-width: 11rem; margin-bottom: .3rem; }
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(1.5rem, 4vw, 3.2rem); padding-block: 1.3rem 1.6rem; font-size: .95rem; line-height: 1.5; }
 .trio h2 { font-size: 1.08rem; margin: 0 0 .2rem; }
 .trio p { margin: 0; color: var(--suave); }

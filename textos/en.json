@@ -60,7 +60,7 @@
   "pasos_aria": "Previous and next topic",
   "pie": "© 2026 <a href=\"https://bilateria.org\">Juan José de Haro</a>. Program: <a href=\"https://www.gnu.org/licenses/agpl-3.0.html\">AGPL v3</a>. Texts: <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.en\">CC BY-SA 4.0</a>. Made with AI, <a href=\"https://jjdeharo.github.io/miae/?nivel=4\">MIAE level 4</a>.",
   "pie_enlaces": {"novedades": "Version {VERSION}", "creditos": "Credits", "privacidad": "Privacy", "md": "This page in Markdown"},
-  "og_alt": "Three sleeping laptops sharing a dream: the four layers of the memory",
+  "og_alt": "Several AI agents from Claude Code, Codex and Antigravity share a four-layer memory",
   "og_lema": "The memory that AI agents share",
   "og_capas": ["profile", "notes", "wiki", "conversations"],
   "indice_ia": [

@@ -60,7 +60,7 @@
   "pasos_aria": "Tema anterior y siguiente",
   "pie": "© 2026 <a href=\"https://bilateria.org\">Juan José de Haro</a>. Programa: <a href=\"https://www.gnu.org/licenses/agpl-3.0.html\">AGPL v3</a>. Textos: <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.es\">CC BY-SA 4.0</a>. Hecho con IA, <a href=\"https://jjdeharo.github.io/miae/?nivel=4\">nivel 4 del MIAE</a>.",
   "pie_enlaces": {"novedades": "Versión {VERSION}", "creditos": "Créditos", "privacidad": "Privacidad", "md": "Esta página en Markdown"},
-  "og_alt": "Tres portátiles dormidos que comparten un sueño: las cuatro capas de la memoria",
+  "og_alt": "Varios agentes de IA, de Claude Code, Codex y Antigravity, comparten una memoria de cuatro capas",
   "og_lema": "La memoria que comparten los agentes de IA",
   "og_capas": ["perfil", "notas", "wiki", "conversaciones"],
   "indice_ia": [

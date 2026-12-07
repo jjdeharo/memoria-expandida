@@ -60,7 +60,7 @@
   "pasos_aria": "Tema anterior i següent",
   "pie": "© 2026 <a href=\"https://bilateria.org\">Juan José de Haro</a>. Programa: <a href=\"https://www.gnu.org/licenses/agpl-3.0.ca.html\">AGPL v3</a>. Textos: <a href=\"https://creativecommons.org/licenses/by-sa/4.0/deed.ca\">CC BY-SA 4.0</a>. Fet amb IA, <a href=\"https://jjdeharo.github.io/miae/?nivel=4\">nivell 4 del MIAE</a>.",
   "pie_enlaces": {"novedades": "Versió {VERSION}", "creditos": "Crèdits", "privacidad": "Privacitat", "md": "Aquesta pàgina en Markdown"},
-  "og_alt": "Tres portàtils adormits que comparteixen un somni: les quatre capes de la memòria",
+  "og_alt": "Diversos agents d’IA, de Claude Code, Codex i Antigravity, comparteixen una memòria de quatre capes",
   "og_lema": "La memòria que comparteixen els agents d'IA",
   "og_capas": ["perfil", "notes", "wiki", "converses"],
   "indice_ia": [

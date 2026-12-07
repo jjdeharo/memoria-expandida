@@ -142,16 +142,29 @@ def dibujo_capas():
             f'<span class="repasa-texto"><strong>{T["capas"]["repaso"][0]}</strong><span>{T["capas"]["repaso"][1]}</span></span></a></div>')
 
 
-def portatil(color, cara):
-    """Un portátil dormido, de la portada del artículo del blog."""
-    return ('<svg class="portatil" viewBox="-285 -312 570 330" aria-hidden="true"><rect x="-210" y="-306" width="420" height="270" rx="16" fill="#5b6273" stroke="#aeb6c8" stroke-width="3"/>'
-            f'<rect x="-194" y="-290" width="388" height="242" rx="6" fill="{color}"/><path d="{cara}" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="11"/>'
-            '<path d="M-250,-36L250,-36L280,-8Q282,0 272,0L-272,0Q-282,0 -280,-8Z" fill="var(--teclado)"/><rect x="-40" y="-34" width="80" height="8" rx="4" fill="#6b7284"/></svg>')
+def portatil(color, boca, sitio=""):
+    """Un portátil con cara, despierto y mirando hacia la memoria."""
+    ojos = "".join(f'<ellipse cx="{x}" cy="-190" rx="31" ry="37" fill="#fff"/><circle cx="{x}" cy="-202" r="18" fill="#1b2047"/>' for x in (-66, 66))
+    return (f'<g{sitio}><rect x="-210" y="-306" width="420" height="270" rx="16" fill="#5b6273" stroke="#aeb6c8" stroke-width="4"/>'
+            f'<rect x="-194" y="-290" width="388" height="242" rx="6" fill="{color}"/>{ojos}<path d="{boca}" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="14"/>'
+            '<path d="M-250,-36L250,-36L280,-8Q282,0 272,0L-272,0Q-282,0 -280,-8Z" fill="var(--teclado)"/><rect x="-40" y="-34" width="80" height="8" rx="4" fill="#6b7284"/></g>')
 
 
-DURMIENTES = "".join(f'<span><i></i><i></i><i></i>{portatil(c, "M-75,-181q22,18 44,0M31,-181q22,18 44,0" + boca)}</span>' for c, boca in (
-    ("#4f4ab8", "M-15,-118a15,19 0 1,0 30,0a15,19 0 1,0 -30,0"), ("#3d52ad", "M-18,-124q18,8 36,0"), ("#31699f", "M-30,-136q30,30 60,0")))
-LUNA = '<svg class="marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M20 4a12.5 12.5 0 1 0 8.5 17.5A10.5 10.5 0 0 1 20 4Z" fill="var(--luna)"/></svg>'
+def grupo(color):
+    """De cada agente puede haber varios trabajando a la vez: dos detrás y uno delante."""
+    sonrie, medio = "M-40,-118q40,40 80,0", "M-28,-110q28,20 56,0"
+    return ('<svg class="grupo" viewBox="-464 -520 928 524" aria-hidden="true">'
+            + portatil(color, medio, ' transform="translate(-232,-268) scale(.8)"') + portatil(color, sonrie, ' transform="translate(232,-268) scale(.8)"')
+            + portatil(color, sonrie) + "</svg>")
+
+
+VAIVEN = '<svg class="vaiven" viewBox="0 0 24 52" aria-hidden="true"><path d="M12 7V45M5 13l7-8 7 8M5 39l7 8 7-8"/></svg>'
+AGENTES = "".join(f"<li>{VAIVEN}{grupo(c)}<span>{n}</span></li>" for n, c in (
+    ("Claude Code", "#5a3fb5"), ("Codex", "#3553b5"), ("Antigravity", "#23749c")))
+# Las cuatro capas, cada una más ancha que la anterior, como en el dibujo de la portada.
+MARCA = ('<svg class="marca" viewBox="0 0 32 32" aria-hidden="true">' + "".join(
+    f'<rect x="{16 - a / 2:g}" y="{y}" width="{a}" height="5.6" rx="2" fill="{c}"/>'
+    for a, y, c in ((15, 2.5, "#f0a500"), (20, 9.7, "#3b7bf0"), (25, 16.9, "#22a657"), (30, 24.1, "#8a90a3"))) + "</svg>")
 
 
 def ruta_en(idioma, archivo):
@@ -215,7 +228,7 @@ def plantilla(nombre, titulo, resumen, cuerpo, clase=""):
 <body class="{clase}">
 <a class="saltar" href="#contenido">{T['saltar']}</a>
 <header class="cabecera"><div class="ancho">
-<a class="sitio" href="./">{LUNA}<span>{NOMBRE}</span></a>
+<a class="sitio" href="./">{MARCA}<span>{NOMBRE}</span></a>
 <nav aria-label="{T['secciones']}"><ul>{enlaces}</ul></nav>
 <div class="ajustes"><details class="idiomas"><summary aria-label="{T['cambiar_idioma']}" title="{T['cambiar_idioma']}">{icono("idioma")}</summary><ul>{idiomas}</ul></details>
 <button type="button" class="tema solo-js" aria-label="{T['cambiar_tema']}" title="{T['cambiar_tema']}">{icono("contraste")}</button></div>
@@ -241,7 +254,7 @@ def portada():
 <p>{T['resumen']}</p>
 {dos_opciones()}
 </div>
-<div class="sueno"><div class="nube">{dibujo_capas()}</div><div class="durmientes">{DURMIENTES}</div></div>
+<div class="comparten"><div class="nube">{dibujo_capas()}</div><ul class="agentes">{AGENTES}</ul></div>
 </div></section>
 <section class="ancho trio">
 {bloques}
