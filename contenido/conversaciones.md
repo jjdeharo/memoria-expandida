@@ -13,7 +13,7 @@ El buscador lee las conversaciones de estos agentes:
 | Agente | Versiones |
 |---|---|
 | Claude Code | Consola y escritorio |
-| Codex | Consola y escritorio |
+| Codex | Consola |
 | Antigravity | Consola, escritorio y editor; las conversaciones más antiguas están cifradas y no se pueden leer |
 
 ## El tiempo que se conservan

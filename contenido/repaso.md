@@ -7,7 +7,7 @@ Durante el día, los agentes apuntan con prisa, en medio del trabajo, y algunas 
 ## El recorrido del repaso
 
 1. **Al encender el ordenador**, un programa comprueba si el repaso de ese día está hecho. Si no lo está y hay conversaciones nuevas, lanza un agente sin pantalla.
-2. **El agente del repaso lee y propone.** Busca criterios que nadie apuntó, notas que ya no son ciertas, duplicados e información que debería cambiar de capa. Solo tiene permiso para leer: el programa guarda su propuesta en un archivo, con el texto actual y el propuesto en cada punto.
+2. **El agente del repaso lee y propone.** Busca criterios que nadie apuntó, notas que ya no son ciertas, duplicados e información que debería cambiar de capa. No cambia ningún archivo: el programa guarda su propuesta en un archivo, con el texto actual y el propuesto en cada punto.
 3. **El agente de la sesión siguiente comprueba cada punto** y aplica los que resultan ciertos. El repaso también se equivoca: en el primero que se hizo, uno de sus once hallazgos era falso.
 4. **Después se lo cuenta a la persona** en pocas líneas. El texto de antes queda guardado para poder deshacer cualquier cambio.
 

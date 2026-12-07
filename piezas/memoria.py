@@ -115,11 +115,18 @@ class Turnos:
             self.lista[-1][2] = (self.lista[-1][2] + "\n\n" + texto).strip()
 
 
+def descomprimir(ruta):
+    if sys.version_info >= (3, 14):
+        from compression import zstd
+        return zstd.decompress(ruta.read_bytes())
+    if not shutil.which("zstd"):
+        raise RuntimeError("está comprimida: hace falta Python 3.14 o el programa zstd")
+    return subprocess.run(["zstd", "-dcq", str(ruta)], capture_output=True, check=True).stdout
+
+
 def lineas_json(ruta):
     if ruta.suffix == ".zst":            # Codex comprime las sesiones antiguas
-        if not shutil.which("zstd"):
-            raise RuntimeError("está comprimida y falta el programa zstd")
-        crudo = subprocess.run(["zstd", "-dcq", str(ruta)], capture_output=True, check=True).stdout
+        crudo = descomprimir(ruta)
         filas = crudo.decode("utf-8", "ignore").splitlines()
     else:
         filas = ruta.read_text(encoding="utf-8", errors="ignore").splitlines()
@@ -325,8 +332,11 @@ def recorta(texto, n=600):
 def orden_buscar(a):
     configuracion()
     con = abrir_indice()
-    for f in poner_al_dia(con):
-        print(f"aviso: no se ha podido leer {f}", file=sys.stderr)
+    if not con.execute("select 1 from archivos limit 1").fetchone():
+        print("Es la primera búsqueda: se leen todas las conversaciones y puede tardar unos minutos.", file=sys.stderr)
+    fallos = poner_al_dia(con)
+    if fallos:
+        print(f"aviso: no se han podido leer {len(fallos)} conversaciones; la primera, {fallos[0]}", file=sys.stderr)
     if a.sesion:
         filas = con.execute("select agente, carpeta, sesion, fecha, persona, respuesta from turnos"
                             " where substr(sesion, 1, ?) = ? order by sesion, cast(orden as integer)",
@@ -647,7 +657,7 @@ def avisar_del_repaso(propuesta):
     nota = PENDIENTES / "aplicar-repaso.md"
     lista = re.findall(r"^- (.+\.md)$", nota.read_text(encoding="utf-8"), re.M) if nota.exists() else []
     lista = [r for r in lista if Path(r).exists() and r != str(propuesta)] + [str(propuesta)]
-    nota.write_text(f"""---
+    nota.write_text("""---
 tarea: Revisar y aplicar lo que propone el repaso diario de la memoria
 para: agente
 ---
@@ -710,10 +720,6 @@ def sin_bloque(texto):
     return re.sub(r"\n*" + re.escape(INICIO) + r".*?" + re.escape(FIN) + r"\n*", "\n", texto, flags=re.S).lstrip("\n")
 
 
-def entre_comillas(ruta):
-    return f'"{ruta}"' if " " in ruta else ruta
-
-
 def ajustar_claude(quitar):
     """Los ajustes de Claude Code: conservar las conversaciones, notas comunes y aviso de pendientes."""
     ruta = CLAUDE / "settings.json"
@@ -724,15 +730,18 @@ def ajustar_claude(quitar):
         print(f"Claude Code: no se entiende {ruta}; hay que hacer sus ajustes a mano")
         return
     notas = carpeta_notas(configuracion()).as_posix()
-    orden = f"{entre_comillas(Path(sys.executable).as_posix())} {entre_comillas((AQUI / 'memoria.py').as_posix())} pendientes"
+    # Con «args», Claude Code lanza el programa sin pasar por la consola: no hay comillas que valgan.
+    nuestro = {"type": "command", "command": Path(sys.executable).as_posix(),
+               "args": [(AQUI / "memoria.py").as_posix(), "pendientes"], "timeout": 15}
     ganchos = ajustes.get("hooks", {}).get("SessionStart", [])
     # Se quita el nuestro, si está, sin tocar los demás.
-    ganchos = [g for g in ganchos if "memoria.py" not in json.dumps(g)]
+    ganchos = [{**g, "hooks": [h for h in g.get("hooks", []) if h.get("args") != nuestro["args"]]} for g in ganchos]
+    ganchos = [g for g in ganchos if g["hooks"]]
     if quitar:
         if ajustes.get("autoMemoryDirectory") == notas:
             del ajustes["autoMemoryDirectory"]
     else:
-        ganchos.append({"hooks": [{"type": "command", "command": orden, "timeout": 15}]})
+        ganchos.append({"hooks": [nuestro]})
         if ajustes.get("cleanupPeriodDays", 30) < 365:
             ajustes["cleanupPeriodDays"] = 3650
         if ajustes.setdefault("autoMemoryDirectory", notas) != notas:

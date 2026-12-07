@@ -43,4 +43,6 @@ En Antigravity, las conversaciones antiguas (`.pb`) están cifradas y no se leen
 - `autoMemoryDirectory`: documentado en
   https://code.claude.com/docs/en/memory#storage-location y probado con Claude Code
   2.1.337.
+- Montaje completo hecho por un agente que solo tenía el paquete, en una carpeta
+  personal inventada, en Linux (2026-12-07).
 - Pendiente de validar: un montaje completo en Windows y en Mac.
