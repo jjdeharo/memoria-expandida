@@ -19,6 +19,12 @@ particular de nadie: ni rutas, ni nombres, ni citas, ni contenido de perfiles.
 
 - **Cada texto se escribe una vez** (ADR 1). La web, el Markdown y el paquete
   salen de `contenido/` y `piezas/`; `_site/` no se edita ni se versiona.
+- **Cinco idiomas** (ADR 4). El original es el castellano (`contenido/`,
+  `piezas/plantillas/` y `textos/es.json`); las traducciones, en `idiomas/` y
+  `textos/`. Un cambio en el original se traduce en el mismo trabajo.
+  `pruebas/test_traducciones.py` avisa si a una le falta algo. Órdenes, nombres de
+  archivo y marcas del programa no se traducen. La imagen para redes se rehace con
+  `node docs/fuentes-imagen/generar.mjs`.
 - **Dos lectores distintos.** Las páginas son para personas sin conocimientos
   técnicos: impersonal, frases completas y sin jerga. `montaje-ia.md`,
   `actualizar-ia.md` y las plantillas son para la IA: imperativo y preciso.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Tema claro u oscuro y botones de copiar. No envía nada; solo guarda el tema elegido.
+// Tema, idioma y botones de copiar. No envía nada; solo guarda el tema y el idioma elegidos.
 (function () {
   "use strict";
   var CLAVE = "memoria-expandida:tema", raiz = document.documentElement;
@@ -27,15 +27,26 @@
     return bien ? Promise.resolve() : Promise.reject();
   }
   document.querySelectorAll("[data-copiar]").forEach(function (boton) {
-    var rotulo = boton.querySelector("span");
+    var rotulo = boton.querySelector("span"), inicial = rotulo.textContent;
     rotulo.setAttribute("aria-live", "polite");
     boton.addEventListener("click", function () {
       copiar(document.getElementById(boton.dataset.copiar).textContent).then(function () {
-        boton.classList.add("copiado"); rotulo.textContent = "Copiado";
-      }, function () { rotulo.textContent = "No se ha podido copiar"; }).then(function () {
-        setTimeout(function () { boton.classList.remove("copiado"); rotulo.textContent = "Copiar"; }, 2500);
+        boton.classList.add("copiado"); rotulo.textContent = boton.dataset.copiado;
+      }, function () { rotulo.textContent = boton.dataset.error; }).then(function () {
+        setTimeout(function () { boton.classList.remove("copiado"); rotulo.textContent = inicial; }, 2500);
       });
     });
+  });
+
+  // Idioma: se recuerda el elegido, y el menú se cierra al pulsar fuera o con Escape.
+  var menu = document.querySelector(".idiomas");
+  menu.addEventListener("click", function (ev) {
+    var enlace = ev.target.closest("[data-idioma]");
+    if (enlace) { try { localStorage.setItem("memoria-expandida:idioma", enlace.dataset.idioma); } catch (e) {} }
+  });
+  document.addEventListener("click", function (ev) { if (!menu.contains(ev.target)) { menu.open = false; } });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); }
   });
 
   // Un enlace directo a una pieza la abre.

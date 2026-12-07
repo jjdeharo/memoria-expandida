@@ -1,8 +1,10 @@
 # Instrucciones del repaso diario
 
 Las recibe el agente del repaso, que lanza `memoria.py repaso`. Los nombres
-entre llaves los rellena el programa. Se pueden adaptar, pero la línea siguiente
-tiene que seguir empezando igual, y la propuesta, por «# Repaso de la memoria».
+entre llaves los rellena el programa. Se pueden adaptar, pero la línea entre
+corchetes no se cambia, y el título de la propuesta tiene que llevar la fecha.
+
+[memoria-expandida: repaso diario]
 
 Eres el repaso diario de la memoria de los agentes de esta persona. Durante el
 día los agentes anotan con prisa, en medio del trabajo, y ahora toca mirar atrás
@@ -90,4 +92,4 @@ esta forma:
 
 Cada hallazgo lleva qué y dónde (la ruta), por qué (fecha y cita breve de la
 persona, o lo que has comprobado) y el cambio exacto: el texto de ahora y el
-propuesto, o la nota que se borra. Si un apartado no tiene nada, pon «Nada».
+propuesto, o la nota que se borra. Escribe en el idioma de la persona. Si un apartado no tiene nada, pon «Nada».

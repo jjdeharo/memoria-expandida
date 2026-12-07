@@ -21,16 +21,16 @@ reúne varios criterios propios.
 
 ## Quién es
 
-(por rellenar)
+<!-- rellenar -->
 
 ## Cómo decide
 
-(por rellenar)
+<!-- rellenar -->
 
 ## Cómo quiere trabajar con los agentes
 
-(por rellenar)
+<!-- rellenar -->
 
 ## Errores que no quiere que se repitan
 
-(por rellenar)
+<!-- rellenar -->

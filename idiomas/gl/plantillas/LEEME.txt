@@ -1,0 +1,17 @@
+MEMORIA EXPANDIDA
+
+Neste cartafol está a memoria dos axentes de IA deste ordenador. Mantéñena eles:
+non fai falta tocar nada. Convén incluíla na copia de seguridade.
+
+perfil/                      como pensa e traballa a persoa
+notas/                       información privada e do equipo
+pendientes/                  tarefas a medio facer ou con data
+proyecto/                    modelos de documentos para os proxectos
+propuestas/                  propostas do repaso diario
+datos/                       rexenérase por si só; en copias/, o perfil de antes de cada cambio
+instrucciones-generales.md   como usan a memoria os axentes
+repaso-instrucciones.md      como se fai o repaso diario
+configuracion.json           axustes
+memoria.py                   o programa
+
+Que é e como se pon ao día: https://jjdeharo.github.io/memoria-expandida/gl/

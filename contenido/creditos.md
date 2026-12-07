@@ -10,7 +10,7 @@ La tipografía es [Nunito](https://github.com/googlefonts/nunito), de Vernon Ada
 
 ## Uso de la inteligencia artificial
 
-Esta web y su programa tienen el [nivel 4 (cocreación) del Marco para la integración de la IA generativa](https://jjdeharo.github.io/miae/?nivel=4). Se han hecho con Claude Opus 5.5 en diciembre de 2026.
+Esta web y su programa tienen el [nivel 4 (cocreación) del Marco para la integración de la IA generativa](https://jjdeharo.github.io/miae/?nivel=4). Se han hecho con Claude Opus 5.5 en diciembre de 2026. Las versiones en catalán, gallego, euskera e inglés son traducciones automáticas, hechas con la misma IA y sin revisión profesional.
 
 ## Cómo citar
 

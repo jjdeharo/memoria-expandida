@@ -1,0 +1,17 @@
+MEMORIA HEDATUA
+
+Karpeta honetan dago ordenagailu honetako AA agenteen memoria. Haiek mantentzen
+dute: ez da ezer ukitu behar. Komeni da segurtasun-kopian sartzea.
+
+perfil/                      pertsonak nola pentsatzen eta lan egiten duen
+notas/                       informazio pribatua eta ekipokoa
+pendientes/                  erdizka dauden edo data duten zereginak
+proyecto/                    proiektuetarako txantiloiak
+propuestas/                  eguneroko errepasoaren proposamenak
+datos/                       berez birsortzen da; copias/ karpetan, aldaketa bakoitzaren aurreko profila
+instrucciones-generales.md   agenteek memoria nola erabiltzen duten
+repaso-instrucciones.md      eguneroko errepasoa nola egiten den
+configuracion.json           ezarpenak
+memoria.py                   programa
+
+Zer den eta nola eguneratzen den: https://jjdeharo.github.io/memoria-expandida/eu/

@@ -1,0 +1,18 @@
+EXPANDED MEMORY
+
+This folder holds the memory of the AI agents on this computer. They maintain it
+themselves: there is no need to touch anything. It should be included in the
+backup.
+
+perfil/                      profile: how the user thinks and works
+notas/                       notes: private information and details of the equipment
+pendientes/                  pending tasks: half-finished or with a date
+proyecto/                    templates for projects
+propuestas/                  proposals from the daily review
+datos/                       data, regenerated automatically; in copias/, the profile as it was before each change
+instrucciones-generales.md   general instructions: how the agents use the memory
+repaso-instrucciones.md      review instructions: how the daily review is done
+configuracion.json           settings
+memoria.py                   the program
+
+What it is and how to update it: https://jjdeharo.github.io/memoria-expandida/en/

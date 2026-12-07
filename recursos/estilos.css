@@ -28,19 +28,31 @@ h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; font-weight: 800; }
 .sitio { display: inline-flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1.08rem; }
 .marca { width: 1.5rem; height: 1.5rem; }
 .cabecera nav { margin-left: auto; }
-.cabecera ul { display: flex; gap: .2rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.cabecera nav ul { display: flex; gap: .2rem 1.5rem; }
+.cabecera ul { margin: 0; padding: 0; list-style: none; }
 .cabecera nav a { display: block; padding: .25rem 0; border-bottom: 2px solid transparent; }
 .cabecera nav a:hover { border-color: #ffffff80; }
 .cabecera nav a[aria-current] { border-color: var(--luna); }
-.tema { display: inline-flex; padding: .4rem; border: 1px solid #ffffff55; border-radius: 8px; background: none; color: #fff; cursor: pointer; }
+.tema { font: inherit; display: inline-flex; padding: .4rem; border: 1px solid #ffffff55; border-radius: 8px; background: none; color: #fff; cursor: pointer; }
+.ajustes { display: flex; gap: .5rem; align-items: center; }
+.idiomas { position: relative; }
+.tema, .idiomas summary { line-height: 1; }
+.idiomas summary { display: inline-flex; padding: .4rem; border: 1px solid #ffffff55; border-radius: 8px; cursor: pointer; list-style: none; }
+.idiomas summary::-webkit-details-marker { display: none; }
+.idiomas summary:hover { background: #ffffff22; }
+.cabecera .idiomas ul { display: block; position: absolute; right: 0; top: calc(100% + .4rem); z-index: 10; min-width: 10rem; padding: .35rem; background: var(--hoja); border: 1px solid var(--raya); border-radius: 12px; box-shadow: 0 10px 30px #0006; font-size: 1rem; }
+.cabecera .idiomas a { display: block; padding: .45rem .8rem; border-radius: 8px; color: var(--tinta); }
+.cabecera .idiomas a:hover { background: var(--codigo); }
+.cabecera .idiomas a[aria-current] { background: var(--nube); font-weight: 800; }
 .tema:hover { background: #ffffff22; }
 .tema .icono + .icono, [data-theme="dark"] .tema .icono:first-child { display: none; }
 [data-theme="dark"] .tema .icono + .icono { display: block; }
 @media (max-width: 46rem) {
   .cabecera .ancho { flex-wrap: wrap; }
   .cabecera nav { order: 3; width: 100%; margin: 0; }
-  .cabecera ul { justify-content: space-between; gap: .2rem .6rem; font-size: .95rem; }
-  .tema { margin-left: auto; }
+  .cabecera nav ul { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 clamp(.8rem, 6vw, 2rem); font-size: .95rem; }
+  .cabecera .ancho { column-gap: .6rem; }
+  .ajustes { margin-left: auto; }
 }
 
 /* Portada */
@@ -89,12 +101,26 @@ h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; font-weight: 800; }
 .repasa strong, .repasa-texto > span { display: block; }
 .repasa-texto > span { font-size: .86rem; }
 @media (max-width: 30rem) {
+  .cabecera nav a { line-height: 1.25; padding-block: .35rem; }
   .nube { padding: 1rem; border-radius: 1.8rem; }
   .capas { grid-template-columns: minmax(0, 1fr) 5.4rem; }
   .capa { padding-inline: .4rem; }
   .capa-1 { width: 82%; } .capa-2 { width: 88%; } .capa-3 { width: 94%; }
   .repasa { padding-left: 1.5rem; font-size: .9rem; } .repasa svg { width: 1.3rem; }
 }
+
+/* Montar o actualizar: se elige arriba y se ve el prompt que toca */
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.elegir { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; border: 0; margin: 0 0 .7rem; padding: 0; min-width: 0; }
+.elegir label { position: relative; display: flex; cursor: pointer; }
+.elegir input { position: absolute; inset: 0; opacity: 0; margin: 0; pointer-events: none; }
+.elegir span { flex: 1; display: grid; place-items: center; text-align: center; font-weight: 800; line-height: 1.25; padding: .65rem .7rem; border: 2px solid #cfc6ff; border-radius: 12px; text-wrap: balance; }
+.elegir label:hover span { background: #ffffff1f; }
+.elegir input:checked + span { background: #efeaff; border-color: #efeaff; color: #1b2047; }
+.elegir input:focus-visible + span { outline: 3px solid var(--luna); outline-offset: 2px; }
+.cajas { display: grid; }
+.opcion { grid-area: 1 / 1; min-width: 0; }                 /* una sobre otra: al cambiar no se mueve la página */
+.opciones:has(#elige-montar:checked) .opcion-actualizar, .opciones:has(#elige-actualizar:checked) .opcion-montar { visibility: hidden; }
 
 /* Prompts y botones */
 .prompt { background: #ffffff14; border: 1px solid #ffffff40; border-radius: 14px; padding: .8rem 1rem 1rem; }

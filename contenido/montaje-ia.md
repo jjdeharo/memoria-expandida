@@ -15,6 +15,8 @@ persona. Léelas enteras antes de empezar. La explicación del sistema está en
   suscripción del agente.
 - **Antes de ejecutar `piezas/memoria.py`, léelo.** Es un solo archivo, no
   necesita instalar nada y no se conecta a ningún sitio para enviar datos.
+- **Háblale en su idioma**, y escribe en él lo que se guarde en la memoria. Los
+  mensajes de `memoria.py` están en castellano, porque son para ti.
 - Cuéntale en una línea por dónde vas en cada paso.
 
 ## 1. Reconocer el ordenador
@@ -86,7 +88,7 @@ el nombre de una. Los originales no se borran.
    perfil va solo lo general, lo que serviría en cualquier otro trabajo; los
    aparatos y los servicios, a las notas; lo que tiene fecha, a `pendientes/`; y lo
    de un proyecto, a su `AGENTS.md`.
-3. Rellena con lo general los apartados «(por rellenar)» de
+3. Rellena con lo general los apartados con `<!-- rellenar -->` de
    `MEMORIA/perfil/nucleo.md`, solo con lo que haya dicho o hecho. Lo que se repite
    pesa más que lo que pasó una vez. Empieza por poco: 500 palabras bastan. En un
    apartado sin nada, pon «Todavía nada.».

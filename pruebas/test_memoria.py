@@ -43,6 +43,8 @@ def protobuf(campo, valor):
 
 
 class Base(unittest.TestCase):
+    idioma = "es"
+
     def setUp(self):
         self.casa = Path(tempfile.mkdtemp(prefix="memoria con espacios ")).resolve()
         self.addCleanup(shutil.rmtree, self.casa, ignore_errors=True)
@@ -52,7 +54,13 @@ class Base(unittest.TestCase):
         p.start()
         self.addCleanup(p.stop)
         self.memoria = self.casa / "memoria"
-        self.ejecutar(cargar(PIEZAS / "memoria.py"), "crear", str(self.memoria))
+        paquete = PIEZAS
+        if self.idioma != "es":                  # como en el paquete de ese idioma
+            paquete = self.casa / "paquete"
+            paquete.mkdir()
+            shutil.copy(PIEZAS / "memoria.py", paquete)
+            shutil.copytree(PIEZAS.parent / "idiomas" / self.idioma / "plantillas", paquete / "plantillas")
+        self.ejecutar(cargar(paquete / "memoria.py"), "crear", str(self.memoria))
         self.m = cargar(self.memoria / "memoria.py")
 
     def ejecutar(self, modulo, *args):
@@ -236,7 +244,7 @@ class Repaso(Base):
         for p in (mock.patch.object(self.m, "hay_conexion", lambda c: True), mock.patch.object(self.m.subprocess, "run", self.agente)):
             p.start()
             self.addCleanup(p.stop)
-        self.respuesta = "Aquí va:\n\n# Repaso de la memoria · hoy\n\nTodo en orden.\n"
+        self.respuesta = f"Aquí va:\n\n# Repaso de la memoria · {datetime.now():%Y-%m-%d}\n\nTodo en orden.\n"
 
     def agente(self, orden, **kw):
         self.llamadas.append((orden, kw))
@@ -328,6 +336,22 @@ class Repaso(Base):
         self.assertEqual(nota.read_text(encoding="utf-8").count(".md\n"), 2)
 
 
+class RepasoCa(Repaso):
+    idioma = "ca"
+
+
+class RepasoGl(Repaso):
+    idioma = "gl"
+
+
+class RepasoEu(Repaso):
+    idioma = "eu"
+
+
+class RepasoEn(Repaso):
+    idioma = "en"
+
+
 class Comprobar(Base):
     def test_de_lo_que_falta_a_todo_en_orden(self):
         self.conversaciones()
@@ -337,11 +361,27 @@ class Comprobar(Base):
         self.assertEqual(e.exception.code, 1)
         self.orden("conectar")
         nucleo = self.memoria / "perfil/nucleo.md"
-        nucleo.write_text(nucleo.read_text(encoding="utf-8").replace("(por rellenar)", "Todavía nada."), encoding="utf-8")
+        nucleo.write_text(nucleo.read_text(encoding="utf-8").replace("<!-- rellenar -->", "Todavía nada."), encoding="utf-8")
         self.m.guardar_estado(ultimo_repaso=time.time(), ultima_vuelta=time.time())
         with self.assertRaises(SystemExit) as e:
             self.orden("comprobar")
         self.assertEqual(e.exception.code, 0)
+
+
+class ComprobarCa(Comprobar):
+    idioma = "ca"
+
+
+class ComprobarGl(Comprobar):
+    idioma = "gl"
+
+
+class ComprobarEu(Comprobar):
+    idioma = "eu"
+
+
+class ComprobarEn(Comprobar):
+    idioma = "en"
 
 
 if __name__ == "__main__":

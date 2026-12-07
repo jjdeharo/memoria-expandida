@@ -2,7 +2,8 @@
 
 Cómo usan la memoria todos los agentes de este ordenador. Cada sesión empieza
 sin recordar nada: lo que sepas de esta persona está aquí, y lo que aprendas se
-pierde si no lo apuntas. Toda la memoria está en `{MEMORIA}`.
+pierde si no lo apuntas. Toda la memoria está en `{MEMORIA}` y se escribe en el
+idioma de la persona. Los mensajes del programa, en castellano, son para ti.
 
 ## Al empezar
 

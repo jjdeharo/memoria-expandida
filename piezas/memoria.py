@@ -44,7 +44,8 @@ PROPUESTAS = AQUI / "propuestas"
 PENDIENTES = AQUI / "pendientes"
 CONFIG = AQUI / "configuracion.json"
 PERFIL = AQUI / "perfil"
-PRIMERA_LINEA_REPASO = "Eres el repaso diario de la memoria"
+PRIMERA_LINEA_REPASO = "[memoria-expandida: repaso diario]"
+POR_RELLENAR = "<!-- rellenar -->"           # marcas de las plantillas, iguales en todos los idiomas
 
 CONFIG_DE_SERIE = {
     "version": VERSION,
@@ -464,7 +465,7 @@ def entradas_de_la_bandeja():
         texto = (PERFIL / "entradas.md").read_text(encoding="utf-8")
     except OSError:
         return []
-    return re.findall(r"^- .+", texto.partition("## Entradas")[2], re.M)
+    return re.findall(r"^- \d{4}-\d\d-\d\d .+", texto, re.M)
 
 
 def medir(conf):
@@ -517,7 +518,7 @@ def que_toca_del_perfil(conf, estado, semana, bandeja):
         return "HOY TOCA la pasada semanal del perfil: haz el punto 6 entero.", True
     if bandeja > conf["topes"]["bandeja"]:
         return ("Hoy toca SOLO COLOCAR, porque la bandeja está llena y la pasada de esta semana ya se hizo: del punto 6"
-                " haz «Integrar la bandeja» solo con las entradas que se colocan añadiendo, sin tocar el texto que ya"
+                " haz el primer apartado (integrar la bandeja) solo con las entradas que se colocan añadiendo, sin tocar el texto que ya"
                 " hay, y los traslados que hagan falta. Ni fusiones ni retiradas."), False
     return "Hoy no toca: sáltate el punto 6 y no propongas cambios en el núcleo ni en los anexos.", False
 
@@ -608,7 +609,7 @@ def _repaso(a, conf, estado, ahora, dia):
     prompt = prompt[prompt.index(PRIMERA_LINEA_REPASO):]
     for clave, valor in {"{CARPETA}": AQUI, "{CONVERSACIONES}": DATOS / "conversaciones.txt", "{DESDE}": desde_txt,
                          "{TAMANOS}": DATOS / "tamanos.txt", "{NOTAS}": carpeta_notas(conf), "{PASADA}": pasada,
-                         "{PROYECTOS}": ", ".join(conf["proyectos"]) or "(ninguna todavía)", "{HOY}": hoy}.items():
+                         "{PROYECTOS}": ", ".join(conf["proyectos"]) or "(—)", "{HOY}": hoy}.items():
         prompt = prompt.replace(clave, str(valor))
     PROPUESTAS.mkdir(exist_ok=True)
     propuesta = PROPUESTAS / f"{hoy}.md"
@@ -635,7 +636,7 @@ def _repaso(a, conf, estado, ahora, dia):
         error = p.stderr
     except (subprocess.TimeoutExpired, OSError) as e:
         dicho, error = "", str(e)
-    m = re.search(r"^# Repaso de la memoria.*", dicho, re.M | re.S)
+    m = re.search(rf"^# [^\n]*{hoy}.*", dicho, re.M | re.S)
     if not m:
         apuntar("El repaso no ha terminado bien. " + recorta(error or dicho or "Sin respuesta."))
         sys.exit(f"El repaso no ha terminado bien: está en {DATOS / 'repaso.log'}")
@@ -666,8 +667,8 @@ Propuestas sin aplicar, de la más antigua a la más reciente:
 
 """ + "\n".join(f"- {r}" for r in lista) + f"""
 
-Cómo se aplican está en {AQUI / 'instrucciones-generales.md'}, en «Aplicar el
-repaso». Al terminar, borra este archivo.
+Cómo se aplican está en {AQUI / 'instrucciones-generales.md'}, en el apartado
+sobre aplicar el repaso. Al terminar, borra este archivo.
 """, encoding="utf-8")
 
 
@@ -803,8 +804,8 @@ def orden_comprobar(a):
           "revisar «notas» en configuracion.json")
     nucleo = PERFIL / "nucleo.md"
     if nucleo.exists():
-        linea("(por rellenar)" not in nucleo.read_text(encoding="utf-8"), "el núcleo del perfil está rellenado",
-              "quedan apartados «(por rellenar)»")
+        linea(POR_RELLENAR not in nucleo.read_text(encoding="utf-8"), "el núcleo del perfil está rellenado",
+              f"quedan apartados con «{POR_RELLENAR}»")
     for ruta, n, tope, objetivo in medir(conf):
         linea(n <= tope, f"{ruta.name}: {n} palabras de {tope}", f"recortarlo hasta {objetivo}")
 
