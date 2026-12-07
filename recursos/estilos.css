@@ -1,11 +1,15 @@
 /* Memoria expandida. Sin bibliotecas: la tipografía está en recursos/fuentes.
-   La cabecera y la portada son siempre de noche; el resto sigue el tema. */
+   En el tema claro todo es claro; en el oscuro, la cabecera y la portada son de noche. */
 @font-face { font-family: "Nunito"; src: url("fuentes/nunito-wght-normal.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
 @font-face { font-family: "Nunito"; src: url("fuentes/nunito-wght-italic.woff2") format("woff2"); font-weight: 200 1000; font-style: italic; font-display: swap; }
 
 :root { --fondo: #faf9fe; --hoja: #fff; --tinta: #1b2047; --suave: #565b80; --raya: #dcd8ec; --acento: #5a35a0; --nube: #efeaff; --codigo: #f1eefa;
-  --noche-1: #0b1330; --noche-2: #2d2a5e; --luna: #ffe7a3; color-scheme: light; }
-:root[data-theme="dark"] { --fondo: #10163a; --hoja: #182050; --tinta: #e9e9f8; --suave: #b1b4d6; --raya: #323a70; --acento: #c8b4ff; --nube: #222a5f; --codigo: #0b1130; color-scheme: dark; }
+  /* Cabecera y portada */
+  --cielo-1: #f0ebff; --cielo-2: #ede7ff; --cielo-3: #e2d9fc; --cielo-tinta: #1b2047; --cielo-suave: #474c74; --cielo-raya: #6a55a866; --cielo-toque: #5a35a01a;
+  --luna: #e09a00; --teclado: #98a0b3; --destaca: #5a35a0; --elige-raya: #8468cf; --elige: #5a35a0; --elige-tinta: #fff; --caja: #ffffffb8; --caja-raya: #c9bcf0; --copia: #5a35a0; --copia-tinta: #fff; --sueno: #fff; color-scheme: light; }
+:root[data-theme="dark"] { --fondo: #10163a; --hoja: #182050; --tinta: #e9e9f8; --suave: #b1b4d6; --raya: #323a70; --acento: #c8b4ff; --nube: #222a5f; --codigo: #0b1130;
+  --cielo-1: #0b1330; --cielo-2: #1b2552; --cielo-3: #2d2a5e; --cielo-tinta: #f1f0ff; --cielo-suave: #cfd0ee; --cielo-raya: #ffffff55; --cielo-toque: #ffffff22;
+  --luna: #ffe7a3; --teclado: #d3d8e2; --destaca: #ffe7a3; --elige-raya: #cfc6ff; --elige: #efeaff; --elige-tinta: #1b2047; --caja: #ffffff14; --caja-raya: #ffffff40; --copia: #ffe7a3; --copia-tinta: #1b2047; --sueno: #efeaff; color-scheme: dark; }
 @view-transition { navigation: auto; }
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 106.25%; -webkit-text-size-adjust: 100%; interpolate-size: allow-keywords; scroll-padding-top: 1rem; }
@@ -22,29 +26,29 @@ html:not(.js) .solo-js { display: none !important; }
 h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; font-weight: 800; }
 
 /* Cabecera */
-.cabecera { background: var(--noche-1); color: #fff; }
+.cabecera { background: var(--cielo-1); color: var(--cielo-tinta); }
 .cabecera .ancho { display: flex; align-items: center; gap: .4rem 1.8rem; padding-block: .6rem; }
-.cabecera a { color: #fff; text-decoration: none; }
+.cabecera a { color: inherit; text-decoration: none; }
 .sitio { display: inline-flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1.08rem; }
 .marca { width: 1.5rem; height: 1.5rem; }
 .cabecera nav { margin-left: auto; }
 .cabecera nav ul { display: flex; gap: .2rem 1.5rem; }
 .cabecera ul { margin: 0; padding: 0; list-style: none; }
 .cabecera nav a { display: block; padding: .25rem 0; border-bottom: 2px solid transparent; }
-.cabecera nav a:hover { border-color: #ffffff80; }
-.cabecera nav a[aria-current] { border-color: var(--luna); }
-.tema { font: inherit; display: inline-flex; padding: .4rem; border: 1px solid #ffffff55; border-radius: 8px; background: none; color: #fff; cursor: pointer; }
+.cabecera nav a:hover { border-color: var(--cielo-raya); }
+.cabecera nav a[aria-current] { border-color: var(--destaca); }
+.tema { font: inherit; display: inline-flex; padding: .4rem; border: 1px solid var(--cielo-raya); border-radius: 8px; background: none; color: inherit; cursor: pointer; }
 .ajustes { display: flex; gap: .5rem; align-items: center; }
 .idiomas { position: relative; }
 .tema, .idiomas summary { line-height: 1; }
-.idiomas summary { display: inline-flex; padding: .4rem; border: 1px solid #ffffff55; border-radius: 8px; cursor: pointer; list-style: none; }
+.idiomas summary { display: inline-flex; padding: .4rem; border: 1px solid var(--cielo-raya); border-radius: 8px; cursor: pointer; list-style: none; }
 .idiomas summary::-webkit-details-marker { display: none; }
-.idiomas summary:hover { background: #ffffff22; }
-.cabecera .idiomas ul { display: block; position: absolute; right: 0; top: calc(100% + .4rem); z-index: 10; min-width: 10rem; padding: .35rem; background: var(--hoja); border: 1px solid var(--raya); border-radius: 12px; box-shadow: 0 10px 30px #0006; font-size: 1rem; }
+.idiomas summary:hover { background: var(--cielo-toque); }
+.cabecera .idiomas ul { display: block; position: absolute; right: 0; top: calc(100% + .4rem); z-index: 10; min-width: 10rem; padding: .35rem; background: var(--hoja); border: 1px solid var(--raya); border-radius: 12px; box-shadow: 0 10px 30px #1b204740; font-size: 1rem; }
 .cabecera .idiomas a { display: block; padding: .45rem .8rem; border-radius: 8px; color: var(--tinta); }
 .cabecera .idiomas a:hover { background: var(--codigo); }
 .cabecera .idiomas a[aria-current] { background: var(--nube); font-weight: 800; }
-.tema:hover { background: #ffffff22; }
+.tema:hover { background: var(--cielo-toque); }
 @media (max-width: 46rem) {
   .cabecera .ancho { flex-wrap: wrap; }
   .cabecera nav { order: 3; width: 100%; margin: 0; }
@@ -54,19 +58,19 @@ h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; font-weight: 800; }
 }
 
 /* Portada */
-.noche { margin-top: -1px; background: linear-gradient(var(--noche-1), #1b2552 55%, var(--noche-2)); color: #f1f0ff; }
+.cielo { margin-top: -1px; background: linear-gradient(var(--cielo-1), var(--cielo-2) 55%, var(--cielo-3)); color: var(--cielo-tinta); }
 .portada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 2rem clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(1.3rem, 3.5vh, 2.6rem); }
 .portada h1 { font-size: clamp(2.3rem, 1.5rem + 3vw, 3.6rem); font-weight: 900; margin: 0; letter-spacing: -.02em; line-height: 1.05; }
-.lema { color: var(--luna); font-size: 1.22rem; font-weight: 700; margin: .35rem 0 0; line-height: 1.35; text-wrap: balance; }
+.lema { color: var(--destaca); font-size: 1.22rem; font-weight: 700; margin: .35rem 0 0; line-height: 1.35; text-wrap: balance; }
 .presenta > p:not([class]) { margin: .8rem 0 1.1rem; }
-.nota { font-size: .92rem; color: #cfd0ee; margin: .6rem 0 0; }
+.nota { font-size: .92rem; color: var(--cielo-suave); margin: .6rem 0 0; }
 .nube { background: var(--nube); border-radius: 2.6rem; padding: 1.5rem; }
-.noche .nube { --nube: #efeaff; }
+.cielo .nube { background: var(--sueno); }
 /* Tres agentes dormidos que comparten el mismo sueño */
 .durmientes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 2.6rem clamp(.5rem, 3vw, 2rem) 0; }
 .durmientes > span { position: relative; display: block; }
 .portatil { display: block; width: 100%; max-width: 8.6rem; margin: 0 auto; }
-.durmientes i { position: absolute; border-radius: 50%; background: #efeaff; translate: -50% 0; left: 50%; }
+.durmientes i { position: absolute; border-radius: 50%; background: var(--sueno); translate: -50% 0; left: 50%; }
 .durmientes i:nth-child(1) { width: .5rem; height: .5rem; bottom: calc(100% + .35rem); }
 .durmientes i:nth-child(2) { width: .8rem; height: .8rem; bottom: calc(100% + 1.1rem); margin-left: .25rem; }
 .durmientes i:nth-child(3) { width: 1.2rem; height: 1.2rem; bottom: calc(100% + 2.1rem); }
@@ -112,16 +116,16 @@ h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; font-weight: 800; }
 .elegir { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; border: 0; margin: 0 0 .7rem; padding: 0; min-width: 0; }
 .elegir label { position: relative; display: flex; cursor: pointer; }
 .elegir input { position: absolute; inset: 0; opacity: 0; margin: 0; pointer-events: none; }
-.elegir span { flex: 1; display: grid; place-items: center; text-align: center; font-weight: 800; line-height: 1.25; padding: .65rem .7rem; border: 2px solid #cfc6ff; border-radius: 12px; text-wrap: balance; }
-.elegir label:hover span { background: #ffffff1f; }
-.elegir input:checked + span { background: #efeaff; border-color: #efeaff; color: #1b2047; }
-.elegir input:focus-visible + span { outline: 3px solid var(--luna); outline-offset: 2px; }
+.elegir span { flex: 1; display: grid; place-items: center; text-align: center; font-weight: 800; line-height: 1.25; padding: .65rem .7rem; border: 2px solid var(--elige-raya); border-radius: 12px; text-wrap: balance; }
+.elegir label:hover span { background: var(--cielo-toque); }
+.elegir input:checked + span { background: var(--elige); border-color: var(--elige); color: var(--elige-tinta); }
+.elegir input:focus-visible + span { outline: 3px solid #8f6bea; outline-offset: 2px; }
 .cajas { display: grid; }
 .opcion { grid-area: 1 / 1; min-width: 0; }                 /* una sobre otra: al cambiar no se mueve la página */
 .opciones:has(#elige-montar:checked) .opcion-actualizar, .opciones:has(#elige-actualizar:checked) .opcion-montar { visibility: hidden; }
 
 /* Prompts y botones */
-.prompt { background: #ffffff14; border: 1px solid #ffffff40; border-radius: 14px; padding: .8rem 1rem 1rem; }
+.prompt { background: var(--caja); border: 1px solid var(--caja-raya); border-radius: 14px; padding: .8rem 1rem 1rem; }
 .prompt-cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
 .prompt h2 { margin: 0 !important; font-size: 1.05rem; }
 .prompt p { margin: 0; font-size: .95rem; line-height: 1.5; }
@@ -131,7 +135,7 @@ h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; font-weight: 800; }
 .copiar, .boton { display: inline-flex; align-items: center; gap: .5rem; font: inherit; font-weight: 700; line-height: 1.2; padding: .5rem 1rem; border-radius: 10px; border: 1.5px solid var(--acento); background: var(--acento); color: var(--hoja); cursor: pointer; text-decoration: none; }
 [data-theme="dark"] .copiar, [data-theme="dark"] .boton { color: #10163a; }
 .copiar:hover, .boton:hover { filter: brightness(1.12); }
-.noche .copiar { background: var(--luna); border-color: var(--luna); color: #1b2047; }
+.cielo .copiar { background: var(--copia); border-color: var(--copia); color: var(--copia-tinta); }
 .copiar .icono + .icono, .copiado .icono:first-child { display: none; }
 .copiado .icono + .icono { display: block; }
 .discreto, .acciones .copiar { background: none !important; color: var(--acento) !important; font-size: .92rem; padding: .35rem .7rem; }

@@ -128,12 +128,12 @@ def portatil(color, cara):
     """Un portátil dormido, de la portada del artículo del blog."""
     return ('<svg class="portatil" viewBox="-285 -312 570 330" aria-hidden="true"><rect x="-210" y="-306" width="420" height="270" rx="16" fill="#5b6273" stroke="#aeb6c8" stroke-width="3"/>'
             f'<rect x="-194" y="-290" width="388" height="242" rx="6" fill="{color}"/><path d="{cara}" stroke="#fff" stroke-linecap="round" fill="none" stroke-width="11"/>'
-            '<path d="M-250,-36L250,-36L280,-8Q282,0 272,0L-272,0Q-282,0 -280,-8Z" fill="#d3d8e2"/><rect x="-40" y="-34" width="80" height="8" rx="4" fill="#7d8494"/></svg>')
+            '<path d="M-250,-36L250,-36L280,-8Q282,0 272,0L-272,0Q-282,0 -280,-8Z" fill="var(--teclado)"/><rect x="-40" y="-34" width="80" height="8" rx="4" fill="#6b7284"/></svg>')
 
 
 DURMIENTES = "".join(f'<span><i></i><i></i><i></i>{portatil(c, "M-75,-181q22,18 44,0M31,-181q22,18 44,0" + boca)}</span>' for c, boca in (
     ("#4f4ab8", "M-15,-118a15,19 0 1,0 30,0a15,19 0 1,0 -30,0"), ("#3d52ad", "M-18,-124q18,8 36,0"), ("#31699f", "M-30,-136q30,30 60,0")))
-LUNA = '<svg class="marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M20 4a12.5 12.5 0 1 0 8.5 17.5A10.5 10.5 0 0 1 20 4Z" fill="#ffe7a3"/></svg>'
+LUNA = '<svg class="marca" viewBox="0 0 32 32" aria-hidden="true"><path d="M20 4a12.5 12.5 0 1 0 8.5 17.5A10.5 10.5 0 0 1 20 4Z" fill="var(--luna)"/></svg>'
 
 
 def ruta_en(idioma, archivo):
@@ -216,7 +216,7 @@ def plantilla(nombre, titulo, resumen, cuerpo, clase=""):
 
 def portada():
     bloques = "\n".join(f"<div><h2>{t}</h2><p>{p}</p></div>" for t, p in T["portada_bloques"]).replace("{VERSION}", VERSION)
-    return plantilla("index", NOMBRE, T["resumen"], f"""<section class="noche"><div class="ancho portada">
+    return plantilla("index", NOMBRE, T["resumen"], f"""<section class="cielo"><div class="ancho portada">
 <div class="presenta">
 <h1>{NOMBRE}</h1>
 <p class="lema">{T['lema']}</p>
