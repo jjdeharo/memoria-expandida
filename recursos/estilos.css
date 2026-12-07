@@ -45,8 +45,6 @@ h1, h2, h3, h4 { line-height: 1.18; text-wrap: balance; font-weight: 800; }
 .cabecera .idiomas a:hover { background: var(--codigo); }
 .cabecera .idiomas a[aria-current] { background: var(--nube); font-weight: 800; }
 .tema:hover { background: #ffffff22; }
-.tema .icono + .icono, [data-theme="dark"] .tema .icono:first-child { display: none; }
-[data-theme="dark"] .tema .icono + .icono { display: block; }
 @media (max-width: 46rem) {
   .cabecera .ancho { flex-wrap: wrap; }
   .cabecera nav { order: 3; width: 100%; margin: 0; }
