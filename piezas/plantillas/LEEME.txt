@@ -1,0 +1,18 @@
+MEMORIA EXPANDIDA
+
+En esta carpeta está la memoria de los agentes de IA de este ordenador. La
+mantienen ellos: no hace falta tocar nada. Conviene incluirla en la copia de
+seguridad.
+
+perfil/                      cómo piensa y trabaja la persona
+notas/                       información privada y del equipo
+pendientes/                  tareas a medias o con fecha
+proyecto/                    plantillas para los proyectos
+propuestas/                  propuestas del repaso diario
+datos/                       se regenera solo; en copias/, el perfil de antes de cada cambio
+instrucciones-generales.md   cómo usan la memoria los agentes
+repaso-instrucciones.md      cómo se hace el repaso diario
+configuracion.json           ajustes
+memoria.py                   el programa
+
+Qué es y cómo se pone al día: https://jjdeharo.github.io/memoria-expandida/
