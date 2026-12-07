@@ -1,20 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Tema, idioma y botones de copiar. No envía nada; solo guarda el tema y el idioma elegidos.
+// Tema, idioma y botones de copiar. No envía nada; solo guarda el idioma elegido.
 (function () {
   "use strict";
+  // Al abrir o recargar la web, siempre el tema del sistema (lo pone el guion de la cabecera). El que se
+  // elige con el botón vale mientras se pasa de una página a otra, o hasta que cambia el del sistema.
   var CLAVE = "memoria-expandida:tema", raiz = document.documentElement;
-  var sistema = matchMedia("(prefers-color-scheme: dark)");
-  function guardado() { try { return localStorage.getItem(CLAVE); } catch (e) { return null; } }
   document.querySelector(".tema").addEventListener("click", function () {
-    var oscuro = raiz.dataset.theme !== "dark";
-    raiz.dataset.theme = oscuro ? "dark" : "light";
-    // Si coincide con el del dispositivo, se vuelve a seguir al dispositivo.
-    try {
-      if (oscuro === sistema.matches) { localStorage.removeItem(CLAVE); } else { localStorage.setItem(CLAVE, raiz.dataset.theme); }
-    } catch (e) {}
+    raiz.dataset.theme = raiz.dataset.theme === "dark" ? "light" : "dark";
+    try { sessionStorage.setItem(CLAVE, raiz.dataset.theme); } catch (e) {}
   });
-  sistema.addEventListener("change", function (ev) {
-    if (!guardado()) { raiz.dataset.theme = ev.matches ? "dark" : "light"; }
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (ev) {
+    raiz.dataset.theme = ev.matches ? "dark" : "light";
+    try { sessionStorage.removeItem(CLAVE); } catch (e) {}
   });
 
   function copiar(texto) {

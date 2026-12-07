@@ -191,7 +191,7 @@ def plantilla(nombre, titulo, resumen, cuerpo, clase=""):
 <link rel="icon" href="{BASE}recursos/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{BASE}recursos/fuentes/nunito-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{BASE}recursos/estilos.css">
-<script>(function(d){{d.classList.add("js");var t=null;try{{t=localStorage.getItem("memoria-expandida:tema")}}catch(e){{}}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}})(document.documentElement)</script>
+<script>(function(d){{d.classList.add("js");var t=null,k="memoria-expandida:tema";try{{var n=performance.getEntriesByType("navigation")[0];if(document.referrer.indexOf(location.origin+"/")!==0||n&&n.type==="reload")sessionStorage.removeItem(k);t=sessionStorage.getItem(k)}}catch(e){{}}d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}})(document.documentElement)</script>
 <script src="{BASE}recursos/web.js" defer></script>
 </head>
 <body class="{clase}">
