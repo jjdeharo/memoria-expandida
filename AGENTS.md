@@ -40,6 +40,10 @@ particular de nadie: ni rutas, ni nombres, ni citas, ni contenido de perfiles.
   con la fecha en el título, de donde la toma la web. Después, etiqueta de versión.
   Al publicarla, en el plazo de una semana se avisa a todas las memorias instaladas:
   no se sube por un cambio que solo afecte a la web.
+- **Lo que espera a la próxima versión está en la rama `proxima-version`**, porque todo
+  lo que entra en `main` se publica al momento. Al sacar una versión se fusiona, se
+  cuenta en las novedades y se borra la rama y esta línea. Ahora hay un cambio: la
+  versión nueva se mira cada día.
 - Los formatos de las conversaciones no están documentados y pueden cambiar con
   cualquier versión de los agentes: si el buscador deja de encontrar algo, se mira
   primero ahí.
