@@ -16,7 +16,7 @@ them in full before you start. The explanation of the system is in
   agent’s subscription.
 - **Before running `piezas/memoria.py`, read it.** It is a single file, does not
   need anything installed and does not connect to anything to send data: once a
-  week it reads the number of the latest version on the website.
+  day it reads the number of the latest version on the website.
 - **Speak to the user in their language**, and write in that language whatever
   is saved in the memory. The messages from `memoria.py` are in Spanish, because
   they are for you.

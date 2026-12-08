@@ -24,7 +24,7 @@ Una memòria que ja funciona s'actualitza amb una altra indicació. **El perfil,
 
 <!-- version -->
 
-A més, des de la versió 1.1, **la memòria mateixa avisa**. Un cop per setmana comprova en aquest web si hi ha una versió nova. Si n'hi ha, l'agent ho diu en començar la sessió i pregunta si la instal·la. Si no se li contesta, ho repeteix un cop al dia. Si la resposta és que no, no torna a avisar fins a la següent.
+A més, des de la versió 1.1, **la memòria mateixa avisa**. Cada dia comprova en aquest web si hi ha una versió nova. Si n'hi ha, l'agent ho diu en començar la sessió i pregunta si la instal·la. Si no se li contesta, ho repeteix un cop al dia. Si la resposta és que no, no torna a avisar fins a la següent.
 
 Els canvis de cada versió són a [Novetats](novedades.html), on s'indica si convé actualitzar.
 

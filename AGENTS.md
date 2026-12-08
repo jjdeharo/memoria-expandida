@@ -38,7 +38,7 @@ particular de nadie: ni rutas, ni nombres, ni citas, ni contenido de perfiles.
   o en las plantillas que le afecte sube `VERSION` en `memoria.py` y se explica en
   `contenido/novedades.md`, diciendo si conviene actualizar y si hay que hacer algo,
   con la fecha en el título, de donde la toma la web. Después, etiqueta de versión.
-  Al publicarla, en el plazo de una semana se avisa a todas las memorias instaladas:
+  Al publicarla, en un día (en una semana, las de la 1.1) se avisa a todas las memorias instaladas:
   no se sube por un cambio que solo afecte a la web.
 - Los formatos de las conversaciones no están documentados y pueden cambiar con
   cualquier versión de los agentes: si el buscador deja de encontrar algo, se mira

@@ -276,20 +276,23 @@ class Versiones(Base):
             self.assertIn("no se ha podido leer", self.orden("version"))
             self.assertEqual(self.orden("pendientes"), "")
 
-    def test_se_mira_una_vez_por_semana_y_si_falla_al_dia_siguiente(self):
+    def test_se_mira_una_vez_al_dia_aunque_falle(self):
         self.conversaciones()
         self.configurar(agente_del_repaso="claude", programa_del_agente=sys.executable)
         with mock.patch.object(self.m, "hay_conexion", lambda c: False):
             self.orden("repaso")
             self.orden("repaso")
             self.assertEqual(self.lecturas, ["version.json"])
-            self.m.guardar_estado(version_mirada=time.time() - 8 * 86400)
+            self.m.guardar_estado(version_mirada=time.time() - 23 * 3600)
+            self.orden("repaso")
+            self.assertEqual(len(self.lecturas), 1)
+            self.m.guardar_estado(version_mirada=time.time() - 25 * 3600)
             self.web = ""
             self.orden("repaso")
             self.orden("repaso")
             self.assertEqual(len(self.lecturas), 2)
             self.assertEqual(self.estado()["version_web"], "99.10")     # un fallo no borra lo que se sabía
-            self.assertAlmostEqual(time.time() - self.estado()["version_mirada"], 6 * 86400, delta=60)
+            self.assertAlmostEqual(time.time() - self.estado()["version_mirada"], 0, delta=60)
 
     def test_se_puede_desactivar(self):
         self.configurar(avisar_de_versiones=False)

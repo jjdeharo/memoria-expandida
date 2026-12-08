@@ -6,7 +6,7 @@ resumen: Elkarrizketen pribatutasuna, segurtasun-kopia eta sistemaren mugak.
 
 Memoriaren fitxategi guztiak ordenagailuan bertan daude, eta programak ez ditu inora bidaltzen. Hala ere, **agenteek interneten dauden ereduekin funtzionatzen dute**: irakurtzen duten dokumentu bakoitza eredu horiek eskaintzen dituen enpresara iristen da, agenteekin izandako beste edozein elkarrizketatan bezala. Horren barruan daude profila, saio bakoitzean, eta eguneko elkarrizketak, errepasoan.
 
-Bestalde, programak webgune honetan egiaztatzen du, **astean behin**, bertsio berririk dagoen. Azken bertsioaren zenbakia baino ez du irakurtzen, eta ez du pertsonaren edo haren memoriaren inolako daturik bidaltzen; hala ere, webgunea ostatatzen duen GitHubek konexio-helbidea erregistra dezake, edozein bisitatan bezala. Egiaztapena desaktibatzeko, agenteari eskatzea nahikoa da.
+Bestalde, programak webgune honetan egiaztatzen du, **egunean behin**, bertsio berririk dagoen. Azken bertsioaren zenbakia baino ez du irakurtzen, eta ez du pertsonaren edo haren memoriaren inolako daturik bidaltzen; hala ere, webgunea ostatatzen duen GitHubek konexio-helbidea erregistra dezake, edozein bisitatan bezala. Egiaztapena desaktibatzeko, agenteari eskatzea nahikoa da.
 
 Horregatik, ez da komeni memorian beste pertsona batzuen datuak gordetzea. Irakasleen kasuan, **ikasleen inolako daturik** ez da agente batera iritsi behar, ezta memoriaren bidez ere.
 

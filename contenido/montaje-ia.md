@@ -15,7 +15,7 @@ persona. Léelas enteras antes de empezar. La explicación del sistema está en
   suscripción del agente.
 - **Antes de ejecutar `piezas/memoria.py`, léelo.** Es un solo archivo, no
   necesita instalar nada y no se conecta a ningún sitio para enviar datos: una vez
-  por semana lee en la web el número de la última versión.
+  al día lee en la web el número de la última versión.
 - **Háblale en su idioma**, y escribe en él lo que se guarde en la memoria. Los
   mensajes de `memoria.py` están en castellano, porque son para ti.
 - Cuéntale en una línea por dónde vas en cada paso.

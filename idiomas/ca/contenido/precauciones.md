@@ -6,7 +6,7 @@ resumen: La privacitat de les converses, la còpia de seguretat i els límits de
 
 Tots els fitxers de la memòria són al mateix ordinador, i el programa no els envia enlloc. Tanmateix, **els agents funcionen amb models que són a internet**: cada document que llegeixen arriba a l'empresa que els ofereix, igual que en qualsevol altra conversa amb ells. Això inclou el perfil, en cada sessió, i les converses del dia, en el repàs.
 
-Per la seva banda, el programa comprova en aquest web, **un cop per setmana**, si hi ha una versió nova. Només llegeix el número de l'última versió i no envia cap dada de la persona ni de la seva memòria, tot i que GitHub, on està allotjat el web, pot registrar l'adreça de connexió, com en qualsevol visita. La comprovació es desactiva demanant-ho a l'agent.
+Per la seva banda, el programa comprova en aquest web, **un cop al dia**, si hi ha una versió nova. Només llegeix el número de l'última versió i no envia cap dada de la persona ni de la seva memòria, tot i que GitHub, on està allotjat el web, pot registrar l'adreça de connexió, com en qualsevol visita. La comprovació es desactiva demanant-ho a l'agent.
 
 Per aquest motiu no convé guardar a la memòria dades d'altres persones. En el cas del professorat, **cap dada de l'alumnat** no ha d'arribar a un agent, tampoc a través de la memòria.
 

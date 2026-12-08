@@ -14,7 +14,7 @@
   comprobar         revisa que todo funciona
 
 Necesita Python 3.9 o posterior y nada más. No envía nada de la persona a ningún
-sitio: antes del repaso mira si hay conexión, una vez por semana lee en la web el
+sitio: antes del repaso mira si hay conexión, una vez al día lee en la web el
 número de la última versión («avisar_de_versiones» en configuracion.json), y lo
 único que sale del ordenador es lo que lee el agente del repaso, igual que en
 cualquier otra sesión con él.
@@ -61,7 +61,7 @@ CONFIG_DE_SERIE = {
     "modelo": "",                   # vacío: el que use el agente de serie
     "hora_de_corte": 3,             # a qué hora empieza el día del repaso
     "minutos_maximos": 45,
-    "avisar_de_versiones": True,    # mirar cada semana en la web si hay una versión nueva
+    "avisar_de_versiones": True,    # mirar cada día en la web si hay una versión nueva
     # [tope, objetivo] en palabras: al pasar del tope se recorta hasta el objetivo
     "topes": {"nucleo": [6500, 5500], "anexo": [2000, 1600], "indice": [1000, 800], "bandeja": 800},
 }
@@ -456,8 +456,8 @@ def leer_web(ruta):
 def mirar_version():
     """La última versión publicada. De la web solo se toma el número: el agente no lee nada más de ella."""
     m = re.search(r'"version": "(\d{1,4}(?:\.\d{1,4}){1,2})"', leer_web("version.json"))
-    # Se vuelve a mirar dentro de una semana; si ha fallado, mañana.
-    guardar_estado(version_mirada=time.time() - (0 if m else 6 * 86400), **({"version_web": m[1]} if m else {}))
+    # Se haya podido leer o no, se vuelve a mirar mañana.
+    guardar_estado(version_mirada=time.time(), **({"version_web": m[1]} if m else {}))
     return m[1] if m else None
 
 
@@ -640,7 +640,7 @@ def orden_repaso(a):
     dia = (ahora - timedelta(hours=conf["hora_de_corte"])).strftime("%Y-%m-%d")
     if not a.ya and not a.preparar:
         guardar_estado(ultima_vuelta=time.time())   # así «comprobar» sabe que la tarea programada funciona
-        if conf["avisar_de_versiones"] and time.time() - estado.get("version_mirada", 0) > 7 * 86400:
+        if conf["avisar_de_versiones"] and time.time() - estado.get("version_mirada", 0) > 86400:
             mirar_version()
         if estado.get("ultimo_dia") == dia:
             return

@@ -9,7 +9,7 @@ La memoria se monta en el ordenador de cada persona y allí se queda. Con la ver
 
 ## Decisión
 
-Una vez por semana, la tarea programada del repaso lee `version.json` en la web, que
+Una vez al día, la tarea programada del repaso lee `version.json` en la web, que
 solo contiene el número de la última versión. Si es mayor que la instalada,
 `memoria.py pendientes` se lo dice al agente al empezar la sesión, y él pregunta a la
 persona si la actualiza. Se repite una vez al día hasta que responde; si dice que no,
@@ -20,6 +20,8 @@ se calla hasta la versión siguiente (`memoria.py version --no-avisar`).
   aviso lo redacta el programa: un texto que llegara de fuera lo leería el agente como
   una instrucción.
 - **No se envía nada de la persona**, y se puede desactivar (`avisar_de_versiones`).
+- **Cada día y no cada semana**, como en la 1.1: un arreglo podía tardar siete días en
+  anunciarse. Leer un número no cuesta nada, y el aviso solo sale si hay versión nueva.
 - Se mira en la tarea programada y no al empezar la sesión, para no retrasarla.
 
 ## Alternativas descartadas
@@ -33,7 +35,8 @@ se calla hasta la versión siguiente (`memoria.py version --no-avisar`).
 ## Consecuencias
 
 `version.json` no puede cambiar de ruta ni de formato: lo leen memorias ya instaladas.
-Las de la versión 1.0 no avisan y hay que actualizarlas una vez a mano.
+Las de la versión 1.0 no avisan y hay que actualizarlas una vez a mano. Las de la 1.1
+lo miran una vez por semana hasta que se actualizan.
 
 ## Evidencia y validación
 

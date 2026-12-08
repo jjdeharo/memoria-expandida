@@ -24,7 +24,7 @@ A memory that is already running is updated with a different prompt. **The profi
 
 <!-- version -->
 
-In addition, from version 1.1 onwards, **the memory itself gives notice**. Once a week it checks this website for a new version. If there is one, the agent says so at the start of the session and asks whether to install it. If there is no answer, it repeats the notice once a day. If the answer is no, it does not mention it again until the next version.
+In addition, from version 1.1 onwards, **the memory itself gives notice**. Every day it checks this website for a new version. If there is one, the agent says so at the start of the session and asks whether to install it. If there is no answer, it repeats the notice once a day. If the answer is no, it does not mention it again until the next version.
 
 The changes in each version are listed in [What’s new](novedades.html), which also says whether updating is recommended.
 

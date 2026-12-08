@@ -6,7 +6,7 @@ resumen: La privacidad de las conversaciones, la copia de seguridad y los límit
 
 Todos los archivos de la memoria están en el propio ordenador, y el programa no los envía a ningún sitio. Sin embargo, **los agentes funcionan con modelos que están en internet**: cada documento que leen llega a la empresa que los ofrece, igual que en cualquier otra conversación con ellos. Esto incluye el perfil, en cada sesión, y las conversaciones del día, en el repaso.
 
-Por su parte, el programa comprueba en esta web, **una vez por semana**, si hay una versión nueva. Solo lee el número de la última versión y no envía ningún dato de la persona ni de su memoria, aunque GitHub, donde está alojada la web, puede registrar la dirección de conexión, como en cualquier visita. La comprobación se desactiva pidiéndoselo al agente.
+Por su parte, el programa comprueba en esta web, **una vez al día**, si hay una versión nueva. Solo lee el número de la última versión y no envía ningún dato de la persona ni de su memoria, aunque GitHub, donde está alojada la web, puede registrar la dirección de conexión, como en cualquier visita. La comprobación se desactiva pidiéndoselo al agente.
 
 Por este motivo no conviene guardar en la memoria datos de otras personas. En el caso del profesorado, **ningún dato del alumnado** debe llegar a un agente, tampoco a través de la memoria.
 
